@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -26,13 +27,13 @@ export default function ReactionBar() {
     const barRect = barRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    // Calculate safe boundaries
-    const maxX = barRect.width - btnRect.width - 40;
+    // Aumentando o campo de jogo para o botão NÃO fugir por toda a barra
+    const maxX = barRect.width - btnRect.width - 20;
     const maxY = barRect.height - btnRect.height - 20;
     
-    // Minimum distance from current position to feel like a jump
+    // Posição aleatória em qualquer lugar da barra preta
     const randomX = Math.random() * maxX;
-    const randomY = (Math.random() * maxY) - (maxY / 2); // Center vertically in bar
+    const randomY = Math.random() * maxY;
 
     setNoButtonPos({ x: randomX, y: randomY });
     setAttempts(prev => prev + 1);
@@ -62,35 +63,38 @@ export default function ReactionBar() {
           animate={{ y: 0 }}
           exit={{ y: 100 }}
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="fixed bottom-0 left-0 w-full h-[80px] bg-[#0D0D0D] z-[9999] flex items-center justify-center border-t-2 border-coral overflow-hidden"
+          className="fixed bottom-0 left-0 w-full h-[100px] bg-[#0D0D0D] z-[9999] flex items-center justify-center border-t-4 border-coral overflow-hidden"
           ref={barRef}
         >
           {/* Subtle counter */}
-          <div className="absolute top-2 right-4 opacity-20 text-white font-body text-[10px] pointer-events-none">
+          <div className="absolute top-2 right-4 opacity-30 text-white font-meme text-xs pointer-events-none">
             ATTEMPTS: {attempts}
           </div>
 
           {!hasAccepted ? (
-            <div className="relative w-full max-w-4xl flex items-center justify-between px-8">
-              <h2 className="font-meme text-2xl md:text-4xl text-white tracking-tighter">
+            <div className="relative w-full h-full flex items-center justify-center px-4">
+              {/* O texto fica centralizado, mas o botão NÃO pode passar por cima dele */}
+              <h2 className="font-meme text-3xl md:text-5xl text-white tracking-tighter select-none z-10 pointer-events-none">
                 mereço 🍑 ?
               </h2>
 
-              <div className="flex items-center gap-8 md:gap-16">
+              <div className="absolute inset-0 w-full h-full">
+                {/* Botão SIM fixo à direita para ser fácil de clicar */}
                 <button
                   onClick={handleSimClick}
-                  className="font-meme text-2xl md:text-3xl px-8 py-1 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-colors animate-pulse-green rounded-sm"
+                  className="absolute right-8 top-1/2 -translate-y-1/2 font-meme text-2xl md:text-4xl px-10 py-2 border-4 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-colors animate-pulse-green rounded-sm z-20"
                 >
                   SIM
                 </button>
 
+                {/* Botão NÃO que flutua por TODO o rodapé */}
                 <motion.button
                   ref={noBtnRef}
                   style={{
                     position: 'absolute',
-                    left: noButtonPos.x || 'auto',
-                    top: noButtonPos.y || 'auto',
-                    right: !noButtonPos.x ? '2rem' : 'auto'
+                    left: noButtonPos.x || '10%',
+                    top: noButtonPos.y || '50%',
+                    transform: !noButtonPos.x ? 'translateY(-50%)' : 'none'
                   }}
                   onMouseEnter={teleportNoButton}
                   onTouchStart={(e) => {
@@ -101,7 +105,7 @@ export default function ReactionBar() {
                     e.preventDefault();
                     teleportNoButton();
                   }}
-                  className="font-meme text-2xl md:text-3xl px-8 py-1 border-2 border-[#ef4444] text-[#ef4444] rounded-sm whitespace-nowrap animate-quick-shake"
+                  className="font-meme text-2xl md:text-4xl px-8 py-2 border-4 border-[#ef4444] text-[#ef4444] rounded-sm whitespace-nowrap animate-quick-shake z-30 shadow-[0_0_20px_rgba(239,68,68,0.3)] bg-[#0D0D0D]"
                 >
                   NÃO
                 </motion.button>
@@ -111,15 +115,15 @@ export default function ReactionBar() {
             <motion.div 
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="text-center"
+              className="text-center px-4"
             >
-              <h2 className="font-meme text-3xl md:text-5xl text-[#22c55e]">
+              <h2 className="font-meme text-4xl md:text-6xl text-[#22c55e]">
                 🎉 EU SABIA!!
               </h2>
-              <p className="font-body text-[10px] md:text-xs text-white/60 uppercase tracking-widest mt-1">
+              <p className="font-headline font-bold text-xs md:text-sm text-white/80 uppercase tracking-widest mt-2">
                 {attempts > 0 
-                  ? `você tentou ${attempts}x clicar em NÃO. vergonha.` 
-                  : "decisão correta. orgulho de você."}
+                  ? `você tentou fugir ${attempts}x clicando em NÃO. mas o amor vence.` 
+                  : "decisão correta de primeira. orgulho de você."}
               </p>
             </motion.div>
           )}
