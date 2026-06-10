@@ -1,62 +1,86 @@
+
 "use client"
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 
 interface LetterSectionProps {
   senderName: string;
 }
 
-const LetterSection = ({ senderName }: LetterSectionProps) => {
-  const text = `Amor, escrever isso é tentar colocar em palavras algo que eu ainda não descobri como medir. Você chegou de um jeito quieto, mas transformou muita coisa. Cada risada boba, cada silêncio confortável, cada momento do dia que fica melhor só porque você está nele. Obrigado por ser exatamente quem você é. Feliz Dia dos Namorados.`;
+export default function LetterSection({ senderName }: LetterSectionProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.3 });
+
+  const letterText = `Eu poderia fazer algo super elaborado aqui.
+Mas na verdade o que eu quero dizer é simples:
+você é a minha pessoa favorita.
+Cada dia contigo faz sentido de um jeito que
+eu ainda tô tentando explicar pra mim mesmo.
+Obrigado por existir, por ser você,
+e por aguentar tudo isso que eu sou.
+Te amo de verdade.`;
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-transparent flex justify-center">
-      <div className="max-w-[680px] w-full">
-        <motion.div 
+    <div
+      ref={containerRef}
+      className="bg-black text-white min-h-[150vh] flex flex-col items-center relative py-20"
+    >
+      <div className="sticky top-24 flex flex-col items-center max-w-2xl px-6 text-center">
+        <motion.span
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="font-accent text-[#E8A0A0] text-3xl mb-8 text-center"
+          className="font-meme text-coral text-xl mb-8 tracking-widest"
         >
-          uma carta pra você
+          PAUSA PRA ALGO SÉRIO
+        </motion.span>
+
+        <motion.span
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          className="font-headline font-bold text-[120px] text-coral leading-none mb-4"
+        >
+          &ldquo;
+        </motion.span>
+
+        <div className="min-h-[400px]">
+          {isInView && (
+            <motion.p className="font-accent text-3xl md:text-4xl leading-relaxed text-background">
+              {letterText.split("").map((char, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: 0.03,
+                    delay: index * 0.03,
+                  }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </motion.p>
+          )}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 3.5 }}
+          className="mt-12 self-end font-accent text-3xl text-yellow"
+        >
+          — {senderName}
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="bg-white p-8 md:p-16 rounded-sm shadow-xl relative overflow-hidden border-l-4 border-[#E8A0A0]"
+          initial={{ opacity: 0, rotate: 0 }}
+          whileInView={{ opacity: 1, rotate: 2 }}
+          transition={{ delay: 4.5 }}
+          className="mt-20 bg-yellow text-black font-meme px-4 py-2 border-2 border-white box-shadow-hard inline-block"
         >
-          <span className="font-headline italic text-8xl text-[#D4A853]/20 absolute top-4 left-4 leading-none">
-            &ldquo;
-          </span>
-          
-          <div className="relative z-10 font-body text-[#5C3D2E] text-lg md:text-xl leading-[1.9] font-light italic">
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 2, delay: 0.5 }}
-            >
-              {text}
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 2.5 }}
-              className="mt-12 text-right font-accent text-2xl text-[#2C1810]"
-            >
-              — {senderName}
-            </motion.div>
-          </div>
+          FIM DA PARTE SÉRIA. POR ENQUANTO.
         </motion.div>
       </div>
-    </section>
+    </div>
   );
-};
-
-export default LetterSection;
+}

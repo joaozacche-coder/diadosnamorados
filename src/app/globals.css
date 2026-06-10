@@ -1,29 +1,30 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 40 50% 96%;
-    --foreground: 20 40% 12%;
-    --card: 40 50% 98%;
-    --card-foreground: 20 40% 12%;
-    --popover: 40 50% 98%;
-    --popover-foreground: 20 40% 12%;
-    --primary: 0 54% 77%; /* Dusty Rose #E8A0A0 approx */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 105 24% 70%; /* Sage Green #A8C5A0 approx */
-    --secondary-foreground: 20 40% 12%;
-    --muted: 40 20% 92%;
-    --muted-foreground: 20 20% 40%;
-    --accent: 41 61% 58%; /* Gold #D4A853 approx */
-    --accent-foreground: 40 50% 96%;
+    --background: 40 10% 98%;
+    --foreground: 0 0% 5%;
+    --card: 40 10% 98%;
+    --card-foreground: 0 0% 5%;
+    --popover: 40 10% 98%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 0 100% 65%;
+    --primary-foreground: 40 10% 98%;
+    --secondary: 48 100% 62%;
+    --secondary-foreground: 0 0% 5%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 48 100% 62%;
+    --accent-foreground: 0 0% 5%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 54% 85%;
-    --input: 40 20% 92%;
-    --ring: 0 54% 77%;
-    --radius: 1rem;
+    --border: 0 0% 5%;
+    --input: 0 0% 90%;
+    --ring: 0 100% 65%;
+    --radius: 0;
   }
 }
 
@@ -36,68 +37,44 @@
     height: 100%;
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.03;
+    opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
-  .bokeh-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-    pointer-events: none;
+  .custom-cursor {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FF4D4D' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"), auto;
   }
 
-  .bokeh-circle {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.3;
+  .custom-cursor-hover {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23FF4D4D' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"), auto;
   }
-}
 
-.font-headline {
-  font-family: 'Cormorant Garamond', serif;
-}
+  .text-shadow-hard {
+    text-shadow: 4px 4px 0px #0D0D0D;
+  }
 
-.font-body {
-  font-family: 'Lato', sans-serif;
-}
+  .box-shadow-hard {
+    box-shadow: 6px 6px 0px #0D0D0D;
+  }
 
-.font-accent {
-  font-family: 'Dancing Script', cursive;
+  .box-shadow-hard-hover {
+    box-shadow: 10px 10px 0px #0D0D0D;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  @apply custom-cursor;
 }
 
 body {
-  @apply bg-[#FDF6EE] selection:bg-[#E8A0A0]/30 selection:text-[#2C1810];
+  @apply bg-background text-foreground selection:bg-yellow selection:text-black antialiased;
 }
 
-@keyframes float {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(5deg); }
-  100% { transform: translateY(0px) rotate(0deg); }
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes petal-fall {
-  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-}
-
-.petal {
-  position: absolute;
-  pointer-events: none;
-  z-index: 50;
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

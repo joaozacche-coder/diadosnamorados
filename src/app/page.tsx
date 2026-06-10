@@ -1,96 +1,79 @@
+
 "use client"
 
-import React, { useState, useRef } from 'react';
-import dynamic from 'next/dynamic';
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import LoadingScreen from '@/components/LoadingScreen';
 import HeroSection from '@/components/HeroSection';
+import FactCards from '@/components/FactCards';
 import LetterSection from '@/components/LetterSection';
-import TimelineSection from '@/components/TimelineSection';
-import GallerySection from '@/components/GallerySection';
+import Timeline from '@/components/Timeline';
+import PhotoDump from '@/components/PhotoDump';
 import ClosingSection from '@/components/ClosingSection';
-import ScrollTracker from '@/components/ScrollTracker';
-import { HeartBurst } from '@/components/HeartBurst';
-
-// Dynamic import for client-only components
-const PetalCursor = dynamic(() => import('@/components/PetalCursor'), { ssr: false });
+import ReactionBar from '@/components/ReactionBar';
 
 export default function Home() {
-  const [recipientName] = useState('Mariana'); // USER: Replace with your loved one's name
-  const [senderName] = useState('Teu Amor'); // USER: Replace with your name
-  
-  const [hearts, setHearts] = useState<{ id: number; x: number; y: number; size: number; rotation: number }[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [name] = useState('Mariana'); // USER: Troque pelo nome dela
+  const [sender] = useState('Seu Amor'); // USER: Troque pelo seu nome
 
-  const handleHeartBurst = (x: number, y: number) => {
-    const newHearts = Array.from({ length: 12 }).map((_, i) => ({
-      id: Date.now() + i,
-      x: x + (Math.random() - 0.5) * 200,
-      y: y + (Math.random() - 0.5) * 200,
-      size: Math.random() * 20 + 20,
-      rotation: Math.random() * 360,
-    }));
-    
-    setHearts(prev => [...prev, ...newHearts]);
-    
-    if (navigator.vibrate) {
-      navigator.vibrate([100]);
-    }
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
-    setTimeout(() => {
-      setHearts(prev => prev.filter(h => !newHearts.find(nh => nh.id === h.id)));
-    }, 1500);
-  };
+  useEffect(() => {
+    // A simulação do loading é controlada dentro do componente LoadingScreen
+  }, []);
 
   return (
-    <main className="relative min-h-screen">
-      <div className="noise-overlay" />
-      <PetalCursor />
-      <ScrollTracker />
-
-      {/* Heart Burst Container */}
-      <div className="fixed inset-0 pointer-events-none z-[100]">
-        {hearts.map(heart => (
-          <div
-            key={heart.id}
-            className="absolute animate-in fade-out zoom-out transition-all duration-1000 ease-out"
-            style={{
-              left: heart.x,
-              top: heart.y,
-              transform: `rotate(${heart.rotation}deg)`,
-              opacity: 0,
-            }}
+    <main className="relative min-h-screen overflow-x-hidden">
+      <AnimatePresence mode="wait">
+        {isLoading ? (
+          <LoadingScreen key="loading" onFinished={() => setIsLoading(false)} />
+        ) : (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
           >
-            <svg
-              width={heart.size}
-              height={heart.size}
-              viewBox="0 0 24 24"
-              fill="#E8A0A0"
-              xmlns="http://www.w3.org/2000/svg"
-              className="drop-shadow-sm"
-            >
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-          </div>
-        ))}
-      </div>
+            {/* Scroll Progress Bar */}
+            <motion.div
+              className="fixed top-0 left-0 right-0 h-1.5 bg-coral z-[100] origin-left"
+              style={{ scaleX }}
+            />
 
-      <div id="hero">
-        <HeroSection recipientName={recipientName} onHeartClick={handleHeartBurst} />
-      </div>
+            <section id="hero">
+              <HeroSection recipientName={name} />
+            </section>
 
-      <div id="letter">
-        <LetterSection senderName={senderName} />
-      </div>
+            <section id="facts" className="bg-background py-20">
+              <FactCards />
+            </section>
 
-      <div id="timeline">
-        <TimelineSection />
-      </div>
+            <section id="letter">
+              <LetterSection senderName={sender} />
+            </section>
 
-      <div id="gallery">
-        <GallerySection />
-      </div>
+            <section id="timeline" className="bg-background py-20 overflow-hidden">
+              <Timeline />
+            </section>
 
-      <div id="closing">
-        <ClosingSection senderName={senderName} />
-      </div>
+            <section id="gallery" className="bg-background py-20">
+              <PhotoDump />
+            </section>
+
+            <section id="closing">
+              <ClosingSection senderName={sender} />
+            </section>
+
+            <ReactionBar />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

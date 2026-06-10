@@ -1,25 +1,30 @@
-import type {Metadata} from 'next';
+
+import type { Metadata } from 'next';
+import { Inter, Space_Grotesk, Bebas_Neue, Caveat } from 'next/font/google';
 import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space' });
+const bebasNeue = Bebas_Neue({ weight: '400', subsets: ['latin'], variable: '--font-bebas' });
+const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat' });
 
 export const metadata: Metadata = {
-  title: 'Pétalas de Papel',
-  description: 'Um presente especial feito com amor.',
+  title: 'EDIÇÃO ESPECIAL 💌 | Para Você',
+  description: 'Um site feito por alguém que te ama demais.',
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased bg-[#FDF6EE] text-[#2C1810]">
+    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable} ${bebasNeue.variable} ${caveat.variable}`}>
+      <body className="font-body">
         {children}
+        <Toaster />
+        <div className="noise-overlay" />
       </body>
     </html>
   );

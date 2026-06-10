@@ -1,65 +1,62 @@
+
 "use client"
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import confetti from 'canvas-confetti';
 
 interface ClosingSectionProps {
   senderName: string;
 }
 
-const ClosingSection = ({ senderName }: ClosingSectionProps) => {
-  const [petals, setPetals] = useState<{ id: number; left: string; delay: string; duration: string }[]>([]);
+export default function ClosingSection({ senderName }: ClosingSectionProps) {
+  const fireConfetti = (e?: React.MouseEvent) => {
+    const x = e ? e.clientX / window.innerWidth : 0.5;
+    const y = e ? e.clientY / window.innerHeight : 0.5;
+
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { x, y },
+      colors: ['#FAFAF8', '#FFD93D', '#0D0D0D', '#FF4D4D']
+    });
+  };
 
   useEffect(() => {
-    const newPetals = Array.from({ length: 15 }).map((_, i) => ({
-      id: i,
-      left: `${Math.random() * 100}%`,
-      delay: `${Math.random() * 5}s`,
-      duration: `${5 + Math.random() * 5}s`,
-    }));
-    setPetals(newPetals);
+    fireConfetti();
   }, []);
 
   return (
-    <section className="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden py-24">
-      {/* Falling Petals Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        {petals.map((petal) => (
-          <div
-            key={petal.id}
-            className="petal"
-            style={{
-              left: petal.left,
-              animation: `petal-fall ${petal.duration} linear infinite ${petal.delay}`,
-            }}
-          >
-            <svg width="20" height="20" viewBox="0 0 100 100" fill="#F2C4CE" className="opacity-40 rotate-45">
-              <path d="M50,0 C70,30 100,50 100,75 C100,90 85,100 50,100 C15,100 0,90 0,75 C0,50 30,30 50,0 Z" />
-            </svg>
-          </div>
-        ))}
-      </div>
-
+    <section
+      className="min-h-screen bg-coral flex flex-col items-center justify-center text-center p-6 relative overflow-hidden"
+      onClick={fireConfetti}
+    >
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
+        initial={{ scale: 0.8, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 200 }}
         className="z-10"
       >
-        <h2 className="font-headline italic text-5xl md:text-7xl text-[#2C1810] mb-8">
-          te amo, hoje e sempre.
+        <h2 className="font-headline font-bold text-[80px] md:text-[200px] text-white leading-none tracking-tighter text-shadow-hard mb-4">
+          te amo.
         </h2>
-        <div className="font-accent text-3xl text-[#D4A853]">
-          — {senderName}, {new Date().getFullYear()}
-        </div>
+        <motion.p
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="font-accent text-3xl md:text-5xl text-black italic mb-20"
+        >
+          (isso era tudo.)
+        </motion.p>
       </motion.div>
 
-      <div className="absolute bottom-12 flex flex-col items-center opacity-30">
-        <span className="font-body text-xs tracking-widest uppercase">feito com 🤍 para você</span>
+      <div className="absolute bottom-12 flex flex-col items-center">
+        <div className="bg-white border-2 border-black p-4 rotate-2 box-shadow-hard mb-4">
+          <p className="font-body text-xs uppercase font-bold tracking-widest">
+            feito com muito amor (e um pouco de café) por {senderName} · 2025
+          </p>
+        </div>
       </div>
     </section>
   );
-};
-
-export default ClosingSection;
+}
