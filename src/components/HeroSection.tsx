@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react';
@@ -6,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import confetti from 'canvas-confetti';
+import Image from 'next/image';
 
 interface HeroSectionProps {
   recipientName: string;
@@ -52,66 +52,82 @@ export default function HeroSection({ recipientName }: HeroSectionProps) {
   };
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center relative px-4 text-center">
-      {/* Badge Stamped */}
-      <motion.div
-        initial={{ scale: 0, rotate: -30 }}
-        animate={{ scale: 1, rotate: -3 }}
-        className="absolute top-12 left-6 md:left-24 bg-coral border-2 border-black p-2 md:p-4 box-shadow-hard z-10"
-      >
-        <span className="font-meme text-xl md:text-3xl text-white uppercase tracking-tighter">
-          EDIÇÃO ESPECIAL 💌
-        </span>
-      </motion.div>
+    <section className="min-h-screen flex flex-col items-center justify-center relative px-4 text-center overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image 
+          src="/photos/hero-bg.jpg" 
+          alt="Background" 
+          fill 
+          style={{ objectFit: 'cover' }}
+          priority
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/45 z-[1]" />
+      </div>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="flex flex-wrap justify-center mb-4"
-      >
-        {nameLetters.map((letter, idx) => (
-          <motion.h1
-            key={idx}
-            variants={item}
-            onClick={handleNameClick}
-            className="font-headline font-bold text-[72px] md:text-[160px] leading-none tracking-tighter cursor-pointer select-none custom-cursor-hover"
-          >
-            {letter}
-          </motion.h1>
-        ))}
-      </motion.div>
-
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8 }}
-        className="font-meme text-coral text-2xl md:text-5xl uppercase mb-4"
-      >
-        UM SITE FEITO POR ALGUÉM QUE TE AMA DEMAIS
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="font-body text-foreground/60 text-lg md:text-xl max-w-sm mb-12"
-      >
-        sim, eu fiz um site. você merecia.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.5, type: "spring" }}
-      >
-        <Button
-          onClick={() => document.getElementById('facts')?.scrollIntoView({ behavior: 'smooth' })}
-          className="bg-coral text-white font-meme text-2xl h-16 px-8 border-4 border-black box-shadow-hard hover:box-shadow-hard-hover hover:scale-105 active:scale-95 transition-all group"
+      {/* Content Container */}
+      <div className="relative z-[2] flex flex-col items-center justify-center">
+        {/* Badge Stamped */}
+        <motion.div
+          initial={{ scale: 0, rotate: -30 }}
+          animate={{ scale: 1, rotate: -3 }}
+          className="absolute -top-32 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:-top-40 md:-left-20 bg-coral border-2 border-black p-2 md:p-4 box-shadow-hard z-10"
         >
-          CONTINUAR LENDO <span className="ml-2 group-hover:animate-shake inline-block">→</span>
-        </Button>
-      </motion.div>
+          <span className="font-meme text-xl md:text-3xl text-white uppercase tracking-tighter whitespace-nowrap">
+            FELIZ DIA DOS NAMORADOS ❤️
+          </span>
+        </motion.div>
+
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="flex flex-wrap justify-center mb-4"
+        >
+          {nameLetters.map((letter, idx) => (
+            <motion.h1
+              key={idx}
+              variants={item}
+              onClick={handleNameClick}
+              className="font-headline font-bold text-[72px] md:text-[160px] leading-none tracking-tighter cursor-pointer select-none custom-cursor-hover text-white"
+            >
+              {letter}
+            </motion.h1>
+          ))}
+        </motion.div>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="font-meme text-coral text-2xl md:text-5xl uppercase mb-4"
+        >
+          UM SITE FEITO POR ALGUÉM QUE TE AMA DEMAIS
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="font-body text-white/75 text-lg md:text-xl max-w-sm mb-12"
+        >
+          sim, eu fiz um site. você merecia.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.5, type: "spring" }}
+        >
+          <Button
+            onClick={() => document.getElementById('facts')?.scrollIntoView({ behavior: 'smooth' })}
+            className="bg-coral text-white font-meme text-2xl h-16 px-8 border-4 border-black box-shadow-hard hover:box-shadow-hard-hover hover:scale-105 active:scale-95 transition-all group"
+          >
+            CONTINUAR LENDO <span className="ml-2 group-hover:animate-shake inline-block">→</span>
+          </Button>
+        </motion.div>
+      </div>
     </section>
   );
 }
