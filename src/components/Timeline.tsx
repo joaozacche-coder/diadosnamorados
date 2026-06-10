@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -68,7 +69,7 @@ export default function Timeline() {
     <div className="px-6 relative">
       <div className="mb-16">
         <h2 className="font-headline font-bold text-6xl md:text-8xl text-black leading-none mb-2">
-          O RECAP 📼
+          NOSSOS MOMENTOS 📹
         </h2>
         <p className="font-body text-xl text-muted-foreground">
           a vida é muito melhor com você
