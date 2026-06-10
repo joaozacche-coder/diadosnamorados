@@ -12,29 +12,28 @@ export default function ReactionBar() {
   const [hasAccepted, setHasAccepted] = useState(false);
   const [isClient, setIsClient] = useState(false);
   
-  const barRef = useRef<HTMLDivElement>(null);
+  const battlefieldRef = useRef<HTMLDivElement>(null);
   const noBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsClient(true);
-    // Aparece com um pequeno delay para surpresa, mas agora é parte do fluxo da página
-    const timer = setTimeout(() => setIsVisible(true), 2000);
-    return () => clearTimeout(timer);
+    // Aparece imediatamente como parte do rodapé
+    setIsVisible(true);
   }, []);
 
   const teleportNoButton = useCallback(() => {
-    if (!barRef.current || !noBtnRef.current) return;
+    if (!battlefieldRef.current || !noBtnRef.current) return;
 
-    const barRect = barRef.current.getBoundingClientRect();
+    const battleRect = battlefieldRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    // Define os limites dentro do container do rodapé
-    // Deixamos uma margem para o botão não encostar nas bordas
-    const maxX = barRect.width - btnRect.width - 40;
-    const maxY = barRect.height - btnRect.height - 40;
+    // Margem de segurança para o botão não encostar no limite
+    const margin = 20;
+    const maxX = battleRect.width - btnRect.width - (margin * 2);
+    const maxY = battleRect.height - btnRect.height - (margin * 2);
     
-    const randomX = Math.max(20, Math.random() * maxX);
-    const randomY = Math.max(20, Math.random() * maxY);
+    const randomX = Math.max(margin, Math.random() * maxX);
+    const randomY = Math.max(margin, Math.random() * maxY);
 
     setNoButtonPos({ x: randomX, y: randomY });
     setAttempts(prev => prev + 1);
@@ -57,89 +56,102 @@ export default function ReactionBar() {
   if (!isClient) return null;
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.footer
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="w-full h-[300px] md:h-[400px] bg-[#0D0D0D] relative flex items-center justify-center border-t-8 border-coral overflow-hidden mt-auto"
-          ref={barRef}
-          id="reaction-footer"
-        >
-          {/* Contador sutil no fundo */}
-          <div className="absolute top-4 right-6 opacity-20 text-white font-meme text-sm pointer-events-none select-none uppercase tracking-widest">
-            Tentativas de fuga: {attempts}
-          </div>
+    <footer 
+      id="reaction-footer"
+      className="w-full min-h-[400px] bg-[#0D0D0D] border-t-8 border-coral mt-auto flex flex-col relative overflow-hidden"
+    >
+      <AnimatePresence mode="wait">
+        {!hasAccepted ? (
+          <motion.div 
+            key="game"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="flex flex-col flex-grow"
+          >
+            {/* TOP ZONE: BATTLEFIELD (60% height) */}
+            <div 
+              ref={battlefieldRef}
+              className="relative h-[240px] md:h-[300px] w-full border-b border-white/[0.07] border-dashed overflow-hidden group"
+            >
+              {/* Scanline Overlay - Subtle scanlines on hover */}
+              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_2px)] z-0" />
+              
+              {/* Background Text Grid - "Watermark" texture */}
+              <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-6 gap-4 p-8 opacity-[0.04] pointer-events-none select-none overflow-hidden">
+                {Array.from({ length: 18 }).map((_, i) => (
+                  <span key={i} className="font-meme text-7xl md:text-9xl text-red-900 rotate-[-12deg] leading-none">NÃO</span>
+                ))}
+              </div>
 
-          {!hasAccepted ? (
-            <div className="relative w-full h-full flex items-center justify-center px-4">
-              <h2 className="font-meme text-5xl md:text-9xl text-white tracking-tighter select-none z-10 pointer-events-none text-shadow-hard opacity-90">
+              {/* THE ESCAPIST BUTTON - NÃO */}
+              <motion.button
+                ref={noBtnRef}
+                style={{
+                  position: 'absolute',
+                  left: attempts === 0 ? '50%' : noButtonPos.x,
+                  top: attempts === 0 ? '50%' : noButtonPos.y,
+                  transform: attempts === 0 ? 'translate(-50%, -50%)' : 'none',
+                }}
+                onMouseEnter={teleportNoButton}
+                onTouchStart={(e) => {
+                  e.preventDefault();
+                  teleportNoButton();
+                }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  teleportNoButton();
+                }}
+                className="z-20 font-meme text-2xl border-2 border-[#ef4444] text-[#ef4444] px-8 py-3 bg-[#0D0D0D]/60 backdrop-blur-sm transition-colors active:animate-quick-shake active:border-[#dc2626] whitespace-nowrap box-shadow-hard"
+              >
+                NÃO
+              </motion.button>
+            </div>
+
+            {/* BOTTOM ZONE: FIXED UI (40% height) */}
+            <div className="flex-grow flex flex-col items-center justify-center p-8 bg-[#0D0D0D] z-10">
+              <h2 className="font-meme text-4xl md:text-[48px] text-white mb-6 uppercase tracking-tighter text-shadow-hard select-none">
                 mereço 🍑 ?
               </h2>
+              
+              <button
+                onClick={handleSimClick}
+                className="font-meme text-[28px] px-16 py-4 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-all animate-pulse-green mb-4 w-full md:w-auto"
+              >
+                SIM
+              </button>
 
-              <div className="absolute inset-0 w-full h-full">
-                {/* Botão SIM: Posicionado de forma atraente mas fixa */}
-                <button
-                  onClick={handleSimClick}
-                  className="absolute right-[10%] top-1/2 -translate-y-1/2 font-meme text-3xl md:text-5xl px-12 py-4 border-4 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-colors animate-pulse-green rounded-sm z-20 bg-[#0D0D0D]/50 backdrop-blur-sm"
-                >
-                  SIM
-                </button>
-
-                {/* Botão NÃO: O fugitivo */}
-                <motion.button
-                  ref={noBtnRef}
-                  style={{
-                    position: 'absolute',
-                    left: noButtonPos.x || '15%',
-                    top: noButtonPos.y || '50%',
-                    transform: !noButtonPos.x ? 'translateY(-50%)' : 'none'
-                  }}
-                  onMouseEnter={teleportNoButton}
-                  onTouchStart={(e) => {
-                    e.preventDefault();
-                    teleportNoButton();
-                  }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    teleportNoButton();
-                  }}
-                  className="font-meme text-3xl md:text-5xl px-10 py-4 border-4 border-[#ef4444] text-[#ef4444] rounded-sm whitespace-nowrap animate-quick-shake z-30 shadow-[0_0_30px_rgba(239,68,68,0.4)] bg-[#0D0D0D]"
-                >
-                  NÃO
-                </motion.button>
+              <div className="font-mono text-[11px] text-white/30 uppercase tracking-[0.25em] select-none">
+                tentativas de fuga: {attempts}
               </div>
             </div>
-          ) : (
+          </motion.div>
+        ) : (
+          <motion.div 
+            key="success"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="min-h-[400px] w-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0D0D]"
+          >
+            <h2 className="font-meme text-[52px] md:text-[80px] text-[#22c55e] leading-none mb-4">
+              🎉 EU SABIA!!
+            </h2>
+            <p className="font-body text-[14px] md:text-base text-white/60 uppercase tracking-[0.2em] max-w-md">
+              {attempts > 0 
+                ? `você tentou clicar em NÃO ${attempts} vezes. vergonha.` 
+                : "decisão correta de primeira. orgulho de você."}
+            </p>
             <motion.div 
-              initial={{ scale: 0.5, opacity: 0, rotate: -10 }}
-              animate={{ scale: 1, opacity: 1, rotate: 0 }}
-              className="text-center px-4 z-40 bg-[#0D0D0D] p-10 border-4 border-[#22c55e] box-shadow-hard"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-10 font-accent text-coral text-4xl"
             >
-              <h2 className="font-meme text-6xl md:text-[120px] text-[#22c55e] leading-none mb-4">
-                🎉 EU SABIA!!
-              </h2>
-              <p className="font-headline font-bold text-lg md:text-2xl text-white uppercase tracking-tighter">
-                {attempts > 0 
-                  ? `você tentou clicar em NÃO ${attempts} vezes. vergonha.` 
-                  : "decisão correta de primeira. orgulho de você."}
-              </p>
-              <div className="mt-6 font-accent text-coral text-3xl">
-                (prepara o 🍑)
-              </div>
+              (prepara o 🍑)
             </motion.div>
-          )}
-
-          {/* Decoração de fundo sutil */}
-          <div className="absolute inset-0 opacity-5 pointer-events-none flex flex-wrap gap-4 p-4 overflow-hidden">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <span key={i} className="font-meme text-white text-4xl">SIM</span>
-            ))}
-          </div>
-        </motion.footer>
-      )}
-    </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </footer>
   );
 }
