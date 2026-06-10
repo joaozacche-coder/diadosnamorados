@@ -15,14 +15,14 @@ export default function LoadingScreen({ onFinished }: LoadingScreenProps) {
 
   useEffect(() => {
     // Aproximadamente 8 segundos para chegar a 100%
-    // 100 / 80 passos de 100ms = incremento médio de 1.25
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(timer);
           return 100;
         }
-        const diff = Math.random() * 1.5 + 0.5; // Média ~1.25
+        // Incremento menor para durar aprox 8s (100 / 80 passos de 100ms)
+        const diff = Math.random() * 1.5 + 0.5;
         return Math.min(prev + diff, 100);
       });
     }, 100);
@@ -66,7 +66,7 @@ export default function LoadingScreen({ onFinished }: LoadingScreenProps) {
         animate={{ 
           scale: heartScale, 
           opacity: heartOpacity,
-          color: "#FF4D4D"
+          color: "#FF0000"
         }}
         transition={{ 
           type: isExploded ? "spring" : "tween",
