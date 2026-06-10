@@ -11,7 +11,7 @@ export default function ReactionBar() {
   const [hasAccepted, setHasAccepted] = useState(false);
   const [isClient, setIsClient] = useState(false);
   
-  const battlefieldRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const noBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -19,14 +19,14 @@ export default function ReactionBar() {
   }, []);
 
   const teleportNoButton = useCallback(() => {
-    if (!battlefieldRef.current || !noBtnRef.current) return;
+    if (!containerRef.current || !noBtnRef.current) return;
 
-    const battleRect = battlefieldRef.current.getBoundingClientRect();
+    const containerRect = containerRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    const margin = 20;
-    const maxX = battleRect.width - btnRect.width - (margin * 2);
-    const maxY = battleRect.height - btnRect.height - (margin * 2);
+    const margin = 10;
+    const maxX = containerRect.width - btnRect.width - (margin * 2);
+    const maxY = containerRect.height - btnRect.height - (margin * 2);
     
     const randomX = Math.max(margin, Math.random() * maxX);
     const randomY = Math.max(margin, Math.random() * maxY);
@@ -53,67 +53,41 @@ export default function ReactionBar() {
 
   return (
     <footer 
+      ref={containerRef}
       id="reaction-footer"
-      className="w-full min-h-[380px] bg-[#0D0D0D] border-t-8 border-coral mt-auto flex flex-col md:flex-row relative overflow-hidden"
+      className="w-full min-h-[380px] bg-[#0D0D0D] border-t-8 border-coral mt-auto relative overflow-hidden flex items-center justify-center"
     >
+      {/* BACKGROUND LAYER: WATERMARK */}
+      <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 opacity-[0.04] pointer-events-none select-none overflow-hidden z-0">
+        {Array.from({ length: 16 }).map((_, i) => (
+          <span key={i} className="font-meme text-[110px] text-[#ef4444] rotate-[-15deg] leading-none whitespace-nowrap">
+            NÃO
+          </span>
+        ))}
+      </div>
+
       <AnimatePresence mode="wait">
         {!hasAccepted ? (
-          <motion.div 
-            key="game"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="flex flex-col md:flex-row w-full"
-          >
-            {/* LEFT COLUMN: BATTLEFIELD (60%) */}
-            <div 
-              ref={battlefieldRef}
-              className="relative min-h-[220px] md:min-h-[380px] w-full md:w-[60%] overflow-hidden border-b md:border-b-0 md:border-r border-white/[0.08] border-dashed"
+          <div className="w-full h-full flex items-center justify-center">
+            {/* CONTENT LAYER */}
+            <motion.div 
+              key="ui-content"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="z-10 flex flex-col items-center justify-center gap-4 text-center pointer-events-none"
             >
-              {/* Watermark Texture */}
-              <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-3 gap-4 p-4 opacity-[0.04] pointer-events-none select-none overflow-hidden">
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <span key={i} className="font-meme text-[120px] text-[#ef4444] rotate-[-15deg] leading-none whitespace-nowrap">NÃO</span>
-                ))}
-              </div>
-
-              {/* THE ESCAPIST BUTTON - NÃO */}
-              <motion.button
-                ref={noBtnRef}
-                style={{
-                  position: 'absolute',
-                  left: attempts === 0 ? '50%' : noButtonPos.x,
-                  top: attempts === 0 ? '50%' : noButtonPos.y,
-                  transform: attempts === 0 ? 'translate(-50%, -50%)' : 'none',
-                }}
-                onMouseEnter={teleportNoButton}
-                onTouchStart={(e) => {
-                  e.preventDefault();
-                  teleportNoButton();
-                }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  teleportNoButton();
-                }}
-                className="z-20 font-meme text-[22px] border-2 border-[#ef4444] text-[#ef4444] px-7 py-2.5 bg-[#0D0D0D]/60 backdrop-blur-sm transition-colors active:animate-quick-shake active:border-[#dc2626] whitespace-nowrap box-shadow-hard rounded-none"
-              >
-                NÃO
-              </motion.button>
-            </div>
-
-            {/* RIGHT COLUMN: FIXED UI (40%) */}
-            <div className="flex flex-col items-center justify-center p-8 md:p-12 w-full md:w-[40%] bg-[#0D0D0D] z-10">
-              <span className="font-meme text-[13px] text-white/30 uppercase tracking-[0.2em] mb-4 select-none">
+              <span className="font-meme text-[12px] text-white/30 uppercase tracking-[0.2em] select-none">
                 A PERGUNTA FINAL
               </span>
               
-              <h2 className="font-meme text-[42px] text-white mb-8 leading-none text-center select-none">
+              <h2 className="font-meme text-[48px] text-white leading-none select-none">
                 mereço 🍑 ?
               </h2>
               
               <button
                 onClick={handleSimClick}
-                className="font-meme text-[26px] px-14 py-3.5 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-all animate-pulse-green mb-6 rounded-none whitespace-nowrap"
+                className="font-meme text-[26px] px-14 py-3.5 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-all animate-pulse-green rounded-none whitespace-nowrap pointer-events-auto cursor-pointer"
               >
                 SIM
               </button>
@@ -121,14 +95,38 @@ export default function ReactionBar() {
               <div className="font-mono text-[11px] text-white/25 uppercase tracking-[0.1em] select-none">
                 tentativas de fuga: {attempts}
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* FLOATING NÃO BUTTON */}
+            <motion.button
+              ref={noBtnRef}
+              key="no-btn"
+              style={{
+                position: 'absolute',
+                left: attempts === 0 ? 'calc(50% + 150px)' : noButtonPos.x,
+                top: attempts === 0 ? 'calc(50% + 60px)' : noButtonPos.y,
+                zIndex: 20,
+              }}
+              onMouseEnter={teleportNoButton}
+              onTouchStart={(e) => {
+                e.preventDefault();
+                teleportNoButton();
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                teleportNoButton();
+              }}
+              className="font-meme text-[22px] border-2 border-[#ef4444] text-[#ef4444] px-7 py-2.5 bg-[#0D0D0D]/80 backdrop-blur-sm transition-colors active:animate-quick-shake active:border-[#dc2626] whitespace-nowrap box-shadow-hard rounded-none cursor-pointer"
+            >
+              NÃO
+            </motion.button>
+          </div>
         ) : (
           <motion.div 
             key="success"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="min-h-[380px] w-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0D0D]"
+            className="w-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0D0D] z-30"
           >
             <h2 className="font-meme text-[52px] md:text-[80px] text-[#22c55e] leading-none mb-4">
               🎉 EU SABIA!!
