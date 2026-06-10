@@ -36,16 +36,12 @@ export default function Timeline() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
-  const [hasScrolled, setHasScrolled] = useState(false);
 
   const checkScroll = () => {
     if (scrollRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
       setShowLeftArrow(scrollLeft > 20);
       setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 20);
-      if (scrollLeft > 50 && !hasScrolled) {
-        setHasScrolled(true);
-      }
     }
   };
 
@@ -57,7 +53,7 @@ export default function Timeline() {
       checkScroll();
       return () => el.removeEventListener('scroll', checkScroll);
     }
-  }, [hasScrolled]);
+  }, []);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -107,26 +103,6 @@ export default function Timeline() {
             >
               <ChevronRight size={24} />
             </motion.button>
-          )}
-        </AnimatePresence>
-
-        {/* Scroll Hint */}
-        <AnimatePresence>
-          {!hasScrolled && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute right-8 top-1/2 -translate-y-1/2 z-20 pointer-events-none hidden md:block"
-            >
-              <motion.div
-                animate={{ x: [0, 10, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-                className="bg-coral text-white p-4 font-meme text-4xl border-2 border-black box-shadow-hard"
-              >
-                →
-              </motion.div>
-            </motion.div>
           )}
         </AnimatePresence>
 
