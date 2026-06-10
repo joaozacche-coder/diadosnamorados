@@ -59,7 +59,7 @@ export default function FactCards() {
         {facts.map((item, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 50, rotate: item.rotate }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{
@@ -71,9 +71,7 @@ export default function FactCards() {
             whileHover={{
               rotate: item.rotate > 0 ? item.rotate + 2 : item.rotate - 2,
               scale: 1.04,
-              boxShadow: "10px 10px 0px #0D0D0D"
             }}
-            style={{ rotate: `${item.rotate}deg` }}
             className="bg-white border-2 border-black p-8 flex flex-col box-shadow-hard cursor-default"
           >
             <span className="font-meme text-4xl text-coral mb-4">{item.num} / FATO:</span>

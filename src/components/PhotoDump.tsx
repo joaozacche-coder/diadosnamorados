@@ -29,18 +29,15 @@ export default function PhotoDump() {
         {photos.map((item) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30, rotate: item.rotate }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             whileHover={{
               rotate: 0,
               scale: 1.06,
-              border: "4px solid #0D0D0D",
               zIndex: 10,
-              filter: "hue-rotate(15deg)"
             }}
             transition={{ type: "spring", stiffness: 300 }}
-            style={{ rotate: `${item.rotate}deg` }}
             onClick={() => setSelected(item.id)}
             className={`aspect-square bg-muted border-2 border-black flex items-center justify-center cursor-pointer overflow-hidden relative ${item.radius} box-shadow-hard`}
           >
@@ -48,7 +45,6 @@ export default function PhotoDump() {
               <span className="font-meme text-4xl text-black/20">#{item.id}</span>
               <div className="text-[10px] font-body text-black/10">/PHOTOS/FOTO-{item.id}.JPG</div>
             </div>
-            {/* Glitch Effect on hover is handled by filter transition in tailwind */}
           </motion.div>
         ))}
       </div>

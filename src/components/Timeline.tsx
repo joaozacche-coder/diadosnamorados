@@ -2,7 +2,7 @@
 "use client"
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 import { Camera } from 'lucide-react';
 
 const moments = [
@@ -33,8 +33,7 @@ const moments = [
 ];
 
 export default function Timeline() {
-  const targetRef = useRef<HTMLDivElement>(null);
-  const { scrollXProgress } = useScroll({ target: targetRef });
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="px-6">
@@ -47,19 +46,19 @@ export default function Timeline() {
         </p>
       </div>
 
-      {/* Mobile Stack / Desktop Scroll Container */}
-      <div className="flex flex-col md:flex-row gap-8 overflow-x-auto pb-12 scrollbar-hide">
+      <div 
+        ref={scrollRef}
+        className="flex flex-col md:flex-row gap-8 overflow-x-auto pb-12 scrollbar-hide"
+      >
         {moments.map((item, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.9, rotate: item.rotate }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             whileHover={{ rotate: 0, scale: 1.05 }}
-            style={{ rotate: `${item.rotate}deg` }}
             className="flex-shrink-0 w-full md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
           >
-            {/* Photo Placeholder Area */}
             <div className="aspect-square bg-coral/10 border-2 border-black/10 flex items-center justify-center mb-4 overflow-hidden relative group">
               <Camera className="w-12 h-12 text-coral/40 group-hover:scale-110 transition-transform" />
               <div className="absolute inset-0 bg-coral/20 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -80,7 +79,6 @@ export default function Timeline() {
           </motion.div>
         ))}
 
-        {/* Horizontal scroll hint on desktop */}
         <div className="hidden md:flex items-center justify-center pl-8">
           <motion.div
             animate={{ x: [0, 10, 0] }}
