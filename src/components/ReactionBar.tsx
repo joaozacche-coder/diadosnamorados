@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -57,15 +56,6 @@ export default function ReactionBar() {
       id="reaction-footer"
       className="w-full min-h-[380px] bg-[#0D0D0D] border-t-8 border-coral mt-auto relative overflow-hidden flex items-center justify-center"
     >
-      {/* BACKGROUND LAYER: WATERMARK */}
-      <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 opacity-[0.04] pointer-events-none select-none overflow-hidden z-0">
-        {Array.from({ length: 16 }).map((_, i) => (
-          <span key={i} className="font-meme text-[110px] text-[#ef4444] rotate-[-15deg] leading-none whitespace-nowrap">
-            NÃO
-          </span>
-        ))}
-      </div>
-
       <AnimatePresence mode="wait">
         {!hasAccepted ? (
           <div className="w-full h-full flex items-center justify-center">
