@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useEffect } from 'react';
@@ -52,7 +53,7 @@ export default function ClosingSection({ senderName }: ClosingSectionProps) {
       <div className="absolute bottom-12 flex flex-col items-center">
         <div className="bg-white border-2 border-black p-4 rotate-2 box-shadow-hard mb-4">
           <p className="font-body text-xs uppercase font-bold tracking-widest">
-            feito com muito amor (e um pouco de café) por {senderName} · 2025
+            feito com muito amor pelo seu amor - 2026
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -23,7 +24,7 @@ export default function ReactionBar() {
     const containerRect = containerRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    const margin = 10;
+    const margin = 20;
     const maxX = containerRect.width - btnRect.width - (margin * 2);
     const maxY = containerRect.height - btnRect.height - (margin * 2);
     
@@ -54,11 +55,11 @@ export default function ReactionBar() {
     <footer 
       ref={containerRef}
       id="reaction-footer"
-      className="w-full min-h-[380px] bg-[#0D0D0D] border-t-8 border-coral mt-auto relative overflow-hidden flex items-center justify-center"
+      className="w-full min-h-[400px] bg-[#0D0D0D] border-t-8 border-coral relative overflow-hidden flex items-center justify-center"
     >
       <AnimatePresence mode="wait">
         {!hasAccepted ? (
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="w-full h-full absolute inset-0 flex items-center justify-center">
             {/* CONTENT LAYER */}
             <motion.div 
               key="ui-content"
@@ -68,7 +69,7 @@ export default function ReactionBar() {
               className="z-10 flex flex-col items-center justify-center gap-4 text-center pointer-events-none"
             >
               <span className="font-meme text-[12px] text-white/30 uppercase tracking-[0.2em] select-none">
-                A PERGUNTA FINAL
+                Agora responde essa última pergunta... 👇
               </span>
               
               <h2 className="font-meme text-[48px] text-white leading-none select-none">
@@ -93,8 +94,8 @@ export default function ReactionBar() {
               key="no-btn"
               style={{
                 position: 'absolute',
-                left: attempts === 0 ? 'calc(50% + 150px)' : noButtonPos.x,
-                top: attempts === 0 ? 'calc(50% + 60px)' : noButtonPos.y,
+                left: attempts === 0 ? 'calc(50% + 140px)' : noButtonPos.x,
+                top: attempts === 0 ? 'calc(50% + 50px)' : noButtonPos.y,
                 zIndex: 20,
               }}
               onMouseEnter={teleportNoButton}
