@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useEffect } from 'react';
@@ -46,7 +45,7 @@ export default function ClosingSection({ senderName }: ClosingSectionProps) {
           transition={{ delay: 0.5 }}
           className="font-accent text-3xl md:text-5xl text-black italic mb-20"
         >
-          (isso era tudo.)
+          (isso era QUASE tudo.)
         </motion.p>
       </motion.div>
 
