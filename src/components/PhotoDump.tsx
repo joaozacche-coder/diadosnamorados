@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import Image from 'next/image';
 
 const photos = Array.from({ length: 8 }).map((_, i) => ({
   id: i + 1,
@@ -41,9 +42,18 @@ export default function PhotoDump() {
             onClick={() => setSelected(item.id)}
             className={`aspect-square bg-muted border-2 border-black flex items-center justify-center cursor-pointer overflow-hidden relative ${item.radius} box-shadow-hard`}
           >
-            <div className="text-center p-4">
+            <Image 
+              src={`/photos/dump/photo-${item.id}.jpg`}
+              alt={`Momento ${item.id}`}
+              fill
+              className="object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+            <div className="text-center p-4 z-0">
               <span className="font-meme text-4xl text-black/20">#{item.id}</span>
-              <div className="text-[10px] font-body text-black/10">/PHOTOS/FOTO-{item.id}.JPG</div>
+              <div className="text-[10px] font-body text-black/10">ADICIONE EM: /photos/dump/photo-{item.id}.jpg</div>
             </div>
           </motion.div>
         ))}
@@ -70,9 +80,16 @@ export default function PhotoDump() {
               animate={{ scale: 1, rotate: 0 }}
               exit={{ scale: 0.8, rotate: 5 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full aspect-square bg-muted border-8 border-white box-shadow-hard flex items-center justify-center"
+              className="max-w-4xl w-full aspect-square bg-muted border-8 border-white box-shadow-hard flex items-center justify-center relative overflow-hidden"
             >
-              <div className="text-center">
+              <Image 
+                src={`/photos/dump/photo-${selected}.jpg`}
+                alt={`Momento selecionado ${selected}`}
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="text-center relative z-0">
                 <span className="font-meme text-9xl text-black/10">#{selected}</span>
                 <p className="font-headline font-bold text-white/40 mt-4 uppercase">momentos memoráveis</p>
               </div>

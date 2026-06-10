@@ -4,6 +4,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
 
 const moments = [
   {
@@ -49,7 +50,6 @@ export default function Timeline() {
     const el = scrollRef.current;
     if (el) {
       el.addEventListener('scroll', checkScroll);
-      // Initial check
       checkScroll();
       return () => el.removeEventListener('scroll', checkScroll);
     }
@@ -77,7 +77,6 @@ export default function Timeline() {
       </div>
 
       <div className="relative group">
-        {/* Navigation Arrows */}
         <AnimatePresence>
           {showLeftArrow && (
             <motion.button
@@ -120,11 +119,17 @@ export default function Timeline() {
               className="flex-shrink-0 w-full md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
             >
               <div className="aspect-square bg-coral/10 border-2 border-black/10 flex items-center justify-center mb-4 overflow-hidden relative group">
-                <Camera className="w-12 h-12 text-coral/40 group-hover:scale-110 transition-transform" />
-                <div className="absolute inset-0 bg-coral/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-2 right-2 text-[10px] font-meme text-black/20">
-                  /PHOTOS/MOMENTO-{idx + 1}.JPG
-                </div>
+                <Image 
+                  src={`/photos/timeline/moment-${idx + 1}.jpg`}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform group-hover:scale-110"
+                  onError={(e) => {
+                    // Fallback to icon if image doesn't exist
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <Camera className="w-12 h-12 text-coral/40 absolute z-0" />
               </div>
 
               <div className="space-y-2">

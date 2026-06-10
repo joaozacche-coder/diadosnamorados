@@ -3,37 +3,37 @@
     {
       "id": "foto-1",
       "description": "Momentos especiais no parque",
-      "imageUrl": "https://picsum.photos/seed/valentine1/600/800",
+      "imageUrl": "/photos/gallery/gallery-1.jpg",
       "imageHint": "couple park"
     },
     {
       "id": "foto-2",
       "description": "Nosso primeiro jantar",
-      "imageUrl": "https://picsum.photos/seed/valentine2/600/600",
+      "imageUrl": "/photos/gallery/gallery-2.jpg",
       "imageHint": "romantic dinner"
     },
     {
       "id": "foto-3",
       "description": "A viagem inesquecível",
-      "imageUrl": "https://picsum.photos/seed/valentine3/800/600",
+      "imageUrl": "/photos/gallery/gallery-3.jpg",
       "imageHint": "couple beach"
     },
     {
       "id": "foto-4",
       "description": "Risadas compartilhadas",
-      "imageUrl": "https://picsum.photos/seed/valentine4/600/900",
+      "imageUrl": "/photos/gallery/gallery-4.jpg",
       "imageHint": "laughing couple"
     },
     {
       "id": "foto-5",
       "description": "Pôr do sol juntos",
-      "imageUrl": "https://picsum.photos/seed/valentine5/600/600",
+      "imageUrl": "/photos/gallery/gallery-5.jpg",
       "imageHint": "sunset couple"
     },
     {
       "id": "foto-6",
       "description": "Amor em cada detalhe",
-      "imageUrl": "https://picsum.photos/seed/valentine6/800/1000",
+      "imageUrl": "/photos/gallery/gallery-6.jpg",
       "imageHint": "hands couple"
     }
   ]
