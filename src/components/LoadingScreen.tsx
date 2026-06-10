@@ -10,19 +10,19 @@ interface LoadingScreenProps {
 
 export default function LoadingScreen({ onFinished }: LoadingScreenProps) {
   const [progress, setProgress] = useState(0);
+  const [showFinalText, setShowFinalText] = useState(false);
   const [isExploded, setIsExploded] = useState(false);
 
   useEffect(() => {
-    // Aproximadamente 4 segundos para chegar a 100%
-    // Incrementos menores e mais controlados
+    // Aproximadamente 8 segundos para chegar a 100%
+    // 100 / 80 passos de 100ms = incremento médio de 1.25
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(timer);
           return 100;
         }
-        // Incremento médio de 2.5 a cada 100ms = 4 segundos
-        const diff = Math.random() * 4 + 1;
+        const diff = Math.random() * 1.5 + 0.5; // Média ~1.25
         return Math.min(prev + diff, 100);
       });
     }, 100);
@@ -32,13 +32,21 @@ export default function LoadingScreen({ onFinished }: LoadingScreenProps) {
 
   useEffect(() => {
     if (progress === 100) {
-      // Pequeno delay para mostrar o texto de concluído antes da explosão
-      const explosionTimer = setTimeout(() => {
-        setIsExploded(true);
-        // 400ms após a explosão, transiciona para o site
-        setTimeout(onFinished, 400);
-      }, 500);
-      return () => clearTimeout(explosionTimer);
+      // Texto aparece 2 segundos após chegar em 100%
+      const textTimer = setTimeout(() => {
+        setShowFinalText(true);
+        
+        // Pequeno delay após o texto aparecer para a explosão final
+        const explosionTimer = setTimeout(() => {
+          setIsExploded(true);
+          // 400ms após a explosão, transiciona para o site
+          setTimeout(onFinished, 400);
+        }, 1000);
+
+        return () => clearTimeout(explosionTimer);
+      }, 2000);
+
+      return () => clearTimeout(textTimer);
     }
   }, [progress, onFinished]);
 
@@ -95,11 +103,11 @@ export default function LoadingScreen({ onFinished }: LoadingScreenProps) {
           </div>
         </div>
 
-        {progress === 100 && (
+        {showFinalText && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-neon font-meme text-2xl uppercase tracking-wider"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="font-meme text-2xl uppercase tracking-wider text-[#FF0000]"
           >
             CONCLUÍDO — SÓ NÃO SE EMOCIONA
           </motion.div>
