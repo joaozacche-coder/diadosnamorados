@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -72,7 +71,7 @@ export default function Timeline() {
           O RECAP 📼
         </h2>
         <p className="font-body text-xl text-muted-foreground">
-          os momentos que ficam
+          a vida é muito melhor com você
         </p>
       </div>
 
