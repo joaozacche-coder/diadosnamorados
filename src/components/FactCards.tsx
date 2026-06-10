@@ -7,38 +7,38 @@ import { motion } from 'framer-motion';
 const facts = [
   {
     num: "01",
-    fact: "Você deixa qualquer dia melhor",
-    sincere: "sem exagero nenhum",
+    fact: "sua risada — \"Ela muda o humor de qualquer ambiente\"",
+    sincere: "não tem como não sorrir junto",
     rotate: -2
   },
   {
     num: "02",
-    fact: "Rir contigo é meu hobby favorito",
-    sincere: "e olha que tenho vários",
+    fact: "do jeito que você me olha — \"Como se eu fosse a coisa mais importante na sala\"",
+    sincere: "e eu acredito",
     rotate: 1.5
   },
   {
     num: "03",
-    fact: "Eu te escolheria de novo",
-    sincere: "toda vez, sem pensar",
+    fact: "sua teimosia — \"Sim, essa também. Você vai até o fim nas coisas\"",
+    sincere: "herdei o respeito por isso",
     rotate: -1
   },
   {
     num: "04",
-    fact: "Você é literalmente a pessoa mais especial que eu conheço",
-    sincere: "e sou muito criterioso",
+    fact: "como você cuida das pessoas — \"Você não faz por obrigação. Faz de verdade\"",
+    sincere: "isso é raro demais",
     rotate: 2
   },
   {
     num: "05",
-    fact: "Estar do seu lado é fácil",
-    sincere: "e isso é raro demais",
+    fact: "seu jeito de ser — \"Espontâneo, único, completamente seu\"",
+    sincere: "não muda nada",
     rotate: -1.5
   },
   {
     num: "06",
-    fact: "Te amar é a melhor decisão que eu já tomei",
-    sincere: "e eu tomo decisões ótimas",
+    fact: "você existir — \"Essa é a principal\"",
+    sincere: "fim de papo",
     rotate: 1
   }
 ];
@@ -48,10 +48,10 @@ export default function FactCards() {
     <div className="max-w-7xl mx-auto px-6">
       <div className="mb-16">
         <h2 className="font-meme text-7xl md:text-9xl text-black leading-none mb-2">
-          OS FATOS.
+          COISAS QUE EU AMO EM VOCÊ.
         </h2>
         <p className="font-body text-xl text-muted-foreground">
-          evidências científicas de que você é incrível
+          lista não exaustiva, atualizada diariamente
         </p>
       </div>
 
