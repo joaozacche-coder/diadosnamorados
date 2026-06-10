@@ -24,12 +24,8 @@ export default function Home() {
     restDelta: 0.001
   });
 
-  useEffect(() => {
-    // A simulação do loading é controlada dentro do componente LoadingScreen
-  }, []);
-
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative min-h-screen flex flex-col overflow-x-hidden">
       <AnimatePresence mode="wait">
         {isLoading ? (
           <LoadingScreen key="loading" onFinished={() => setIsLoading(false)} />
@@ -39,6 +35,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
+            className="flex flex-col flex-grow"
           >
             {/* Scroll Progress Bar */}
             <motion.div
@@ -70,6 +67,7 @@ export default function Home() {
               <ClosingSection senderName={sender} />
             </section>
 
+            {/* Agora o ReactionBar é o rodapé final da página */}
             <ReactionBar />
           </motion.div>
         )}

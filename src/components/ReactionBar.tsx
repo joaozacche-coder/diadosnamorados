@@ -17,7 +17,8 @@ export default function ReactionBar() {
 
   useEffect(() => {
     setIsClient(true);
-    const timer = setTimeout(() => setIsVisible(true), 3000);
+    // Aparece com um pequeno delay para surpresa, mas agora é parte do fluxo da página
+    const timer = setTimeout(() => setIsVisible(true), 2000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -27,13 +28,13 @@ export default function ReactionBar() {
     const barRect = barRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    // Aumentando o campo de jogo para o botão NÃO fugir por toda a barra
-    const maxX = barRect.width - btnRect.width - 20;
-    const maxY = barRect.height - btnRect.height - 20;
+    // Define os limites dentro do container do rodapé
+    // Deixamos uma margem para o botão não encostar nas bordas
+    const maxX = barRect.width - btnRect.width - 40;
+    const maxY = barRect.height - btnRect.height - 40;
     
-    // Posição aleatória em qualquer lugar da barra preta
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
+    const randomX = Math.max(20, Math.random() * maxX);
+    const randomY = Math.max(20, Math.random() * maxY);
 
     setNoButtonPos({ x: randomX, y: randomY });
     setAttempts(prev => prev + 1);
@@ -58,41 +59,41 @@ export default function ReactionBar() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
-          initial={{ y: 100 }}
-          animate={{ y: 0 }}
-          exit={{ y: 100 }}
+        <motion.footer
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="fixed bottom-0 left-0 w-full h-[100px] bg-[#0D0D0D] z-[9999] flex items-center justify-center border-t-4 border-coral overflow-hidden"
+          className="w-full h-[300px] md:h-[400px] bg-[#0D0D0D] relative flex items-center justify-center border-t-8 border-coral overflow-hidden mt-auto"
           ref={barRef}
+          id="reaction-footer"
         >
-          {/* Subtle counter */}
-          <div className="absolute top-2 right-4 opacity-30 text-white font-meme text-xs pointer-events-none">
-            ATTEMPTS: {attempts}
+          {/* Contador sutil no fundo */}
+          <div className="absolute top-4 right-6 opacity-20 text-white font-meme text-sm pointer-events-none select-none uppercase tracking-widest">
+            Tentativas de fuga: {attempts}
           </div>
 
           {!hasAccepted ? (
             <div className="relative w-full h-full flex items-center justify-center px-4">
-              {/* O texto fica centralizado, mas o botão NÃO pode passar por cima dele */}
-              <h2 className="font-meme text-3xl md:text-5xl text-white tracking-tighter select-none z-10 pointer-events-none">
+              <h2 className="font-meme text-5xl md:text-9xl text-white tracking-tighter select-none z-10 pointer-events-none text-shadow-hard opacity-90">
                 mereço 🍑 ?
               </h2>
 
               <div className="absolute inset-0 w-full h-full">
-                {/* Botão SIM fixo à direita para ser fácil de clicar */}
+                {/* Botão SIM: Posicionado de forma atraente mas fixa */}
                 <button
                   onClick={handleSimClick}
-                  className="absolute right-8 top-1/2 -translate-y-1/2 font-meme text-2xl md:text-4xl px-10 py-2 border-4 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-colors animate-pulse-green rounded-sm z-20"
+                  className="absolute right-[10%] top-1/2 -translate-y-1/2 font-meme text-3xl md:text-5xl px-12 py-4 border-4 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-colors animate-pulse-green rounded-sm z-20 bg-[#0D0D0D]/50 backdrop-blur-sm"
                 >
                   SIM
                 </button>
 
-                {/* Botão NÃO que flutua por TODO o rodapé */}
+                {/* Botão NÃO: O fugitivo */}
                 <motion.button
                   ref={noBtnRef}
                   style={{
                     position: 'absolute',
-                    left: noButtonPos.x || '10%',
+                    left: noButtonPos.x || '15%',
                     top: noButtonPos.y || '50%',
                     transform: !noButtonPos.x ? 'translateY(-50%)' : 'none'
                   }}
@@ -105,7 +106,7 @@ export default function ReactionBar() {
                     e.preventDefault();
                     teleportNoButton();
                   }}
-                  className="font-meme text-2xl md:text-4xl px-8 py-2 border-4 border-[#ef4444] text-[#ef4444] rounded-sm whitespace-nowrap animate-quick-shake z-30 shadow-[0_0_20px_rgba(239,68,68,0.3)] bg-[#0D0D0D]"
+                  className="font-meme text-3xl md:text-5xl px-10 py-4 border-4 border-[#ef4444] text-[#ef4444] rounded-sm whitespace-nowrap animate-quick-shake z-30 shadow-[0_0_30px_rgba(239,68,68,0.4)] bg-[#0D0D0D]"
                 >
                   NÃO
                 </motion.button>
@@ -113,21 +114,31 @@ export default function ReactionBar() {
             </div>
           ) : (
             <motion.div 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="text-center px-4"
+              initial={{ scale: 0.5, opacity: 0, rotate: -10 }}
+              animate={{ scale: 1, opacity: 1, rotate: 0 }}
+              className="text-center px-4 z-40 bg-[#0D0D0D] p-10 border-4 border-[#22c55e] box-shadow-hard"
             >
-              <h2 className="font-meme text-4xl md:text-6xl text-[#22c55e]">
+              <h2 className="font-meme text-6xl md:text-[120px] text-[#22c55e] leading-none mb-4">
                 🎉 EU SABIA!!
               </h2>
-              <p className="font-headline font-bold text-xs md:text-sm text-white/80 uppercase tracking-widest mt-2">
+              <p className="font-headline font-bold text-lg md:text-2xl text-white uppercase tracking-tighter">
                 {attempts > 0 
-                  ? `você tentou fugir ${attempts}x clicando em NÃO. mas o amor vence.` 
+                  ? `você tentou clicar em NÃO ${attempts} vezes. vergonha.` 
                   : "decisão correta de primeira. orgulho de você."}
               </p>
+              <div className="mt-6 font-accent text-coral text-3xl">
+                (prepara o 🍑)
+              </div>
             </motion.div>
           )}
-        </motion.div>
+
+          {/* Decoração de fundo sutil */}
+          <div className="absolute inset-0 opacity-5 pointer-events-none flex flex-wrap gap-4 p-4 overflow-hidden">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <span key={i} className="font-meme text-white text-4xl">SIM</span>
+            ))}
+          </div>
+        </motion.footer>
       )}
     </AnimatePresence>
   );
