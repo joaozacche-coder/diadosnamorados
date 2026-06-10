@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 
 export default function ReactionBar() {
-  const [isVisible, setIsVisible] = useState(false);
   const [noButtonPos, setNoButtonPos] = useState({ x: 0, y: 0 });
   const [attempts, setAttempts] = useState(0);
   const [hasAccepted, setHasAccepted] = useState(false);
@@ -17,8 +16,6 @@ export default function ReactionBar() {
 
   useEffect(() => {
     setIsClient(true);
-    // Aparece imediatamente como parte do rodapé
-    setIsVisible(true);
   }, []);
 
   const teleportNoButton = useCallback(() => {
@@ -27,7 +24,6 @@ export default function ReactionBar() {
     const battleRect = battlefieldRef.current.getBoundingClientRect();
     const btnRect = noBtnRef.current.getBoundingClientRect();
 
-    // Margem de segurança para o botão não encostar no limite
     const margin = 20;
     const maxX = battleRect.width - btnRect.width - (margin * 2);
     const maxY = battleRect.height - btnRect.height - (margin * 2);
@@ -58,7 +54,7 @@ export default function ReactionBar() {
   return (
     <footer 
       id="reaction-footer"
-      className="w-full min-h-[400px] bg-[#0D0D0D] border-t-8 border-coral mt-auto flex flex-col relative overflow-hidden"
+      className="w-full min-h-[380px] bg-[#0D0D0D] border-t-8 border-coral mt-auto flex flex-col md:flex-row relative overflow-hidden"
     >
       <AnimatePresence mode="wait">
         {!hasAccepted ? (
@@ -67,20 +63,17 @@ export default function ReactionBar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="flex flex-col flex-grow"
+            className="flex flex-col md:flex-row w-full"
           >
-            {/* TOP ZONE: BATTLEFIELD (60% height) */}
+            {/* LEFT COLUMN: BATTLEFIELD (60%) */}
             <div 
               ref={battlefieldRef}
-              className="relative h-[240px] md:h-[300px] w-full border-b border-white/[0.07] border-dashed overflow-hidden group"
+              className="relative min-h-[220px] md:min-h-[380px] w-full md:w-[60%] overflow-hidden border-b md:border-b-0 md:border-r border-white/[0.08] border-dashed"
             >
-              {/* Scanline Overlay - Subtle scanlines on hover */}
-              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_2px)] z-0" />
-              
-              {/* Background Text Grid - "Watermark" texture */}
-              <div className="absolute inset-0 grid grid-cols-3 md:grid-cols-6 gap-4 p-8 opacity-[0.04] pointer-events-none select-none overflow-hidden">
-                {Array.from({ length: 18 }).map((_, i) => (
-                  <span key={i} className="font-meme text-7xl md:text-9xl text-red-900 rotate-[-12deg] leading-none">NÃO</span>
+              {/* Watermark Texture */}
+              <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-3 gap-4 p-4 opacity-[0.04] pointer-events-none select-none overflow-hidden">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <span key={i} className="font-meme text-[120px] text-[#ef4444] rotate-[-15deg] leading-none whitespace-nowrap">NÃO</span>
                 ))}
               </div>
 
@@ -102,26 +95,30 @@ export default function ReactionBar() {
                   e.preventDefault();
                   teleportNoButton();
                 }}
-                className="z-20 font-meme text-2xl border-2 border-[#ef4444] text-[#ef4444] px-8 py-3 bg-[#0D0D0D]/60 backdrop-blur-sm transition-colors active:animate-quick-shake active:border-[#dc2626] whitespace-nowrap box-shadow-hard"
+                className="z-20 font-meme text-[22px] border-2 border-[#ef4444] text-[#ef4444] px-7 py-2.5 bg-[#0D0D0D]/60 backdrop-blur-sm transition-colors active:animate-quick-shake active:border-[#dc2626] whitespace-nowrap box-shadow-hard rounded-none"
               >
                 NÃO
               </motion.button>
             </div>
 
-            {/* BOTTOM ZONE: FIXED UI (40% height) */}
-            <div className="flex-grow flex flex-col items-center justify-center p-8 bg-[#0D0D0D] z-10">
-              <h2 className="font-meme text-4xl md:text-[48px] text-white mb-6 uppercase tracking-tighter text-shadow-hard select-none">
+            {/* RIGHT COLUMN: FIXED UI (40%) */}
+            <div className="flex flex-col items-center justify-center p-8 md:p-12 w-full md:w-[40%] bg-[#0D0D0D] z-10">
+              <span className="font-meme text-[13px] text-white/30 uppercase tracking-[0.2em] mb-4 select-none">
+                A PERGUNTA FINAL
+              </span>
+              
+              <h2 className="font-meme text-[42px] text-white mb-8 leading-none text-center select-none">
                 mereço 🍑 ?
               </h2>
               
               <button
                 onClick={handleSimClick}
-                className="font-meme text-[28px] px-16 py-4 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-all animate-pulse-green mb-4 w-full md:w-auto"
+                className="font-meme text-[26px] px-14 py-3.5 border-2 border-[#22c55e] text-[#22c55e] hover:bg-[#22c55e]/10 transition-all animate-pulse-green mb-6 rounded-none whitespace-nowrap"
               >
                 SIM
               </button>
 
-              <div className="font-mono text-[11px] text-white/30 uppercase tracking-[0.25em] select-none">
+              <div className="font-mono text-[11px] text-white/25 uppercase tracking-[0.1em] select-none">
                 tentativas de fuga: {attempts}
               </div>
             </div>
@@ -131,7 +128,7 @@ export default function ReactionBar() {
             key="success"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="min-h-[400px] w-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0D0D]"
+            className="min-h-[380px] w-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0D0D]"
           >
             <h2 className="font-meme text-[52px] md:text-[80px] text-[#22c55e] leading-none mb-4">
               🎉 EU SABIA!!
