@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -51,7 +50,7 @@ export default function FactCards() {
           COISAS QUE EU AMO EM VOCÊ.
         </h2>
         <p className="font-body text-xl text-muted-foreground">
-          lista não exaustiva, atualizada diariamente
+          poderia escrever até amanha...
         </p>
       </div>
 
