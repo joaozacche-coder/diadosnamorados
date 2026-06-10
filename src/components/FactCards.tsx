@@ -47,7 +47,7 @@ export default function FactCards() {
   return (
     <div className="max-w-7xl mx-auto px-6">
       <div className="mb-16">
-        <h2 className="font-meme text-7xl md:text-9xl text-black leading-none mb-2">
+        <h2 className="font-meme text-7xl md:text-9xl text-coral leading-none mb-2">
           COISAS QUE EU AMO EM VOCÊ.
         </h2>
         <p className="font-body text-xl text-muted-foreground">
