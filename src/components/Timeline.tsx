@@ -39,8 +39,8 @@ const moments = [
   },
   {
     date: "HOJE",
-    title: "E CADA DIA DEPOIS",
-    desc: "celebrando o agora e ansioso por tudo que vem vindo.",
+    title: "Casal empreendedor",
+    desc: "Depois vão dizer que foi sorte kkk te amo amor, vamos crescer muito ainda",
     rotate: 1
   }
 ];
