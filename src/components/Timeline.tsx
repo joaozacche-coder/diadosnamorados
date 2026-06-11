@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -81,12 +80,12 @@ export default function Timeline() {
   };
 
   return (
-    <div className="px-6 relative">
-      <div className="mb-16">
-        <h2 className="font-headline font-bold text-6xl md:text-8xl text-black leading-none mb-2">
+    <div className="px-6 relative overflow-visible">
+      <div className="mb-12">
+        <h2 className="font-headline font-bold text-5xl md:text-8xl text-black leading-none mb-4">
           NOSSOS MOMENTOS 📹
         </h2>
-        <p className="font-body text-xl text-muted-foreground">
+        <p className="font-body text-lg md:text-xl text-muted-foreground">
           a vida é muito melhor com você
         </p>
       </div>
@@ -100,7 +99,7 @@ export default function Timeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
               onClick={() => scroll('left')}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
             >
               <ChevronLeft size={24} />
             </motion.button>
@@ -114,26 +113,26 @@ export default function Timeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 10 }}
               onClick={() => scroll('right')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
             >
               <ChevronRight size={24} />
             </motion.button>
           )}
         </AnimatePresence>
 
-        {/* Scroll Hint */}
+        {/* Scroll Hint Mobile */}
         <AnimatePresence>
           {!hasScrolled && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute right-12 top-1/2 -translate-y-1/2 z-20 pointer-events-none hidden md:block"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 pointer-events-none md:hidden"
             >
               <motion.div
-                animate={{ x: [0, 10, 0] }}
+                animate={{ x: [0, 5, 0] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
-                className="text-coral text-6xl font-bold"
+                className="text-coral text-3xl font-bold"
               >
                 →
               </motion.div>
@@ -143,7 +142,7 @@ export default function Timeline() {
 
         <div 
           ref={scrollRef}
-          className="flex flex-col md:flex-row gap-8 overflow-x-auto pb-12 scrollbar-hide px-2"
+          className="flex gap-6 md:gap-8 overflow-x-auto pb-12 pt-4 scrollbar-hide px-1"
         >
           {moments.map((item, idx) => (
             <motion.div
@@ -152,41 +151,39 @@ export default function Timeline() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               whileHover={{ rotate: 0, scale: 1.05 }}
-              className="flex-shrink-0 w-full md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
+              className="flex-shrink-0 w-[280px] md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
             >
               <div className="aspect-square bg-coral/10 border-2 border-black/10 flex items-center justify-center mb-4 overflow-hidden relative group">
                 <Image 
-                  src={`/photos/timeline/moment-${idx + 1}.jpg`}
+                  src={`https://picsum.photos/seed/moment${idx + 1}/600/600`}
                   alt={item.title}
                   fill
                   className="object-cover transition-transform group-hover:scale-110"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
+                  data-ai-hint="couple moment"
                 />
               </div>
 
               <div className="space-y-2">
                 {item.date && (
-                  <span className="font-meme text-coral text-lg">{item.date}</span>
+                  <span className="font-meme text-coral text-base md:text-lg">{item.date}</span>
                 )}
-                <h3 className="font-headline font-bold text-xl uppercase leading-tight">
+                <h3 className="font-headline font-bold text-lg md:text-xl uppercase leading-tight">
                   {item.title}
                 </h3>
-                <p className="font-body text-sm text-foreground/70">
+                <p className="font-body text-xs md:text-sm text-foreground/70">
                   {item.desc}
                 </p>
               </div>
             </motion.div>
           ))}
 
-          <div className="hidden md:flex items-center justify-center pl-8 pr-12">
+          <div className="flex-shrink-0 flex items-center justify-center pl-8 pr-12">
             <motion.div
               animate={{ x: [0, 10, 0] }}
               transition={{ repeat: Infinity, duration: 1.5 }}
               className="text-coral"
             >
-              <span className="font-meme text-2xl uppercase">mais →</span>
+              <span className="font-meme text-xl md:text-2xl uppercase whitespace-nowrap">mais →</span>
             </motion.div>
           </div>
         </div>

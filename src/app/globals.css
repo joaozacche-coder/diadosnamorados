@@ -90,10 +90,11 @@
 html {
   scroll-behavior: smooth;
   @apply custom-cursor;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  @apply bg-background text-foreground selection:bg-yellow selection:text-black antialiased;
+  @apply bg-background text-foreground selection:bg-yellow selection:text-black antialiased overflow-x-hidden;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
