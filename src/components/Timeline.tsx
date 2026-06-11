@@ -14,31 +14,31 @@ const moments = [
     rotate: -2
   },
   {
-    date: "DEZ 2023",
+    date: "",
     title: "ano novo em Porto real",
     desc: "Foi nosso segundo ano novo juntos mas não achei foto do primeiro kkk",
     rotate: 3
   },
   {
-    date: "DEZ 2024",
+    date: "",
     title: "Ano novo golden Lake",
     desc: "Todos as viradas são incriveis com voce!",
     rotate: -1
   },
   {
-    date: "ABR 2024",
+    date: "",
     title: "Meu aniversario no beto carrero/balneario",
     desc: "e voce sempre fazendo de tudo pra me ver feliz",
     rotate: 2
   },
   {
-    date: "JUN 2024",
+    date: "",
     title: "Nossa viagem pro aventureiro",
     desc: "arrisco dizer que uma das melhores viagens que fizemos, uma paz surreal",
     rotate: -3
   },
   {
-    date: "HOJE",
+    date: "",
     title: "Casal empreendedor",
     desc: "Depois vão dizer que foi sorte kkk te amo amor, vamos crescer muito ainda",
     rotate: 1
@@ -168,7 +168,9 @@ export default function Timeline() {
               </div>
 
               <div className="space-y-2">
-                <span className="font-meme text-coral text-lg">{item.date}</span>
+                {item.date && (
+                  <span className="font-meme text-coral text-lg">{item.date}</span>
+                )}
                 <h3 className="font-headline font-bold text-xl uppercase leading-tight">
                   {item.title}
                 </h3>
