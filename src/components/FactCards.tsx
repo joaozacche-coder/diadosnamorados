@@ -24,8 +24,8 @@ const facts = [
   },
   {
     num: "04",
-    fact: "como você cuida das pessoas — \"Você não faz por obrigação. Faz de verdade\"",
-    sincere: "isso é raro demais",
+    fact: "sua responsabilidade e visão de vida — \"tanto pessoal quanto profissional\"",
+    sincere: "você nos levou para o Caminho de Deus, e sei que vamos crescer muito ainda juntos",
     rotate: 2
   },
   {
