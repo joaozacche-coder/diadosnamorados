@@ -26,10 +26,22 @@ const moments = [
     rotate: -1
   },
   {
+    date: "ABR 2024",
+    title: "O PRIMEIRO 'EU TE AMO'",
+    desc: "o momento em que as palavras finalmente transbordaram e tudo fez sentido.",
+    rotate: 2
+  },
+  {
+    date: "JUN 2024",
+    title: "NOSSO REFÚGIO",
+    desc: "descobrimos que o melhor lugar do mundo é sempre onde estamos juntos.",
+    rotate: -3
+  },
+  {
     date: "HOJE",
     title: "E CADA DIA DEPOIS",
     desc: "celebrando o agora e ansioso por tudo que vem vindo.",
-    rotate: 2
+    rotate: 1
   }
 ];
 
@@ -125,7 +137,6 @@ export default function Timeline() {
                   fill
                   className="object-cover transition-transform group-hover:scale-110"
                   onError={(e) => {
-                    // Fallback to icon if image doesn't exist
                     e.currentTarget.style.display = 'none';
                   }}
                 />
