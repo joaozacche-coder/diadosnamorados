@@ -30,8 +30,8 @@ const facts = [
   },
   {
     num: "05",
-    fact: "seu jeito de ser — \"Espontâneo, único, completamente seu\"",
-    sincere: "não muda nada",
+    fact: "GRUDE + SÉRIE",
+    sincere: "O melhor por último kkk, Literalmente o melhor momento do meu dia ou da minha semana, amo viver a vida do seu lado e prometo estar aqui pra sempre!",
     rotate: -1.5
   },
   {
