@@ -33,8 +33,8 @@ const moments = [
   },
   {
     date: "JUN 2024",
-    title: "NOSSO REFÚGIO",
-    desc: "descobrimos que o melhor lugar do mundo é sempre onde estamos juntos.",
+    title: "Nossa viagem pro aventureiro",
+    desc: "arrisco dizer que uma das melhores viagens que fizemos, uma paz surreal",
     rotate: -3
   },
   {
