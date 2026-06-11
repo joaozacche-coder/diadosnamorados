@@ -3,92 +3,128 @@
     {
       "id": "hero-bg",
       "description": "Fundo romântico",
-      "imageUrl": "https://picsum.photos/seed/romantic/1920/1080",
+      "imageUrl": "/photos/hero-bg.jpg",
       "imageHint": "romantic landscape"
     },
     {
       "id": "timeline-1",
       "description": "Nossa primeira foto",
-      "imageUrl": "https://picsum.photos/seed/moment1/600/600",
+      "imageUrl": "/photos/timeline/moment-1.jpg",
       "imageHint": "couple photo"
     },
     {
       "id": "timeline-2",
       "description": "Ano novo Porto Real",
-      "imageUrl": "https://picsum.photos/seed/moment2/600/600",
+      "imageUrl": "/photos/timeline/moment-2.jpg",
       "imageHint": "new year"
     },
     {
       "id": "timeline-3",
       "description": "Golden Lake",
-      "imageUrl": "https://picsum.photos/seed/moment3/600/600",
+      "imageUrl": "/photos/timeline/moment-3.jpg",
       "imageHint": "lake celebration"
     },
     {
       "id": "timeline-4",
       "description": "Beto Carrero",
-      "imageUrl": "https://picsum.photos/seed/moment4/600/600",
+      "imageUrl": "/photos/timeline/moment-4.jpg",
       "imageHint": "amusement park"
     },
     {
       "id": "timeline-5",
       "description": "Aventureiro",
-      "imageUrl": "https://picsum.photos/seed/moment5/600/600",
+      "imageUrl": "/photos/timeline/moment-5.jpg",
       "imageHint": "beach island"
     },
     {
       "id": "timeline-6",
       "description": "Casal Empreendedor",
-      "imageUrl": "https://picsum.photos/seed/moment6/600/600",
+      "imageUrl": "/photos/timeline/moment-6.jpg",
       "imageHint": "business couple"
     },
     {
       "id": "dump-1",
       "description": "Momento 1",
-      "imageUrl": "https://picsum.photos/seed/dump1/800/800",
+      "imageUrl": "/photos/dump/photo-1.jpg",
       "imageHint": "couple candid"
     },
     {
       "id": "dump-2",
       "description": "Momento 2",
-      "imageUrl": "https://picsum.photos/seed/dump2/800/800",
+      "imageUrl": "/photos/dump/photo-2.jpg",
       "imageHint": "funny face"
     },
     {
       "id": "dump-3",
       "description": "Momento 3",
-      "imageUrl": "https://picsum.photos/seed/dump3/800/800",
+      "imageUrl": "/photos/dump/photo-3.jpg",
       "imageHint": "sunset kiss"
     },
     {
       "id": "dump-4",
       "description": "Momento 4",
-      "imageUrl": "https://picsum.photos/seed/dump4/800/800",
+      "imageUrl": "/photos/dump/photo-4.jpg",
       "imageHint": "holding hands"
     },
     {
       "id": "dump-5",
       "description": "Momento 5",
-      "imageUrl": "https://picsum.photos/seed/dump5/800/800",
+      "imageUrl": "/photos/dump/photo-5.jpg",
       "imageHint": "coffee date"
     },
     {
       "id": "dump-6",
       "description": "Momento 6",
-      "imageUrl": "https://picsum.photos/seed/dump6/800/800",
+      "imageUrl": "/photos/dump/photo-6.jpg",
       "imageHint": "traveling together"
     },
     {
       "id": "dump-7",
       "description": "Momento 7",
-      "imageUrl": "https://picsum.photos/seed/dump7/800/800",
+      "imageUrl": "/photos/dump/photo-7.jpg",
       "imageHint": "warm hug"
     },
     {
       "id": "dump-8",
       "description": "Momento 8",
-      "imageUrl": "https://picsum.photos/seed/dump8/800/800",
+      "imageUrl": "/photos/dump/photo-8.jpg",
       "imageHint": "smiling couple"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Galeria 1",
+      "imageUrl": "/photos/gallery/gallery-1.jpg",
+      "imageHint": "gallery image"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Galeria 2",
+      "imageUrl": "/photos/gallery/gallery-2.jpg",
+      "imageHint": "gallery image"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Galeria 3",
+      "imageUrl": "/photos/gallery/gallery-3.jpg",
+      "imageHint": "gallery image"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Galeria 4",
+      "imageUrl": "/photos/gallery/gallery-4.jpg",
+      "imageHint": "gallery image"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Galeria 5",
+      "imageUrl": "/photos/gallery/gallery-5.jpg",
+      "imageHint": "gallery image"
+    },
+    {
+      "id": "gallery-6",
+      "description": "Galeria 6",
+      "imageUrl": "/photos/gallery/gallery-6.jpg",
+      "imageHint": "gallery image"
     }
   ]
 }
