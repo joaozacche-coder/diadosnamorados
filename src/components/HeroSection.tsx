@@ -55,11 +55,11 @@ export default function HeroSection({ recipientName }: HeroSectionProps) {
   };
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center relative px-4 py-20 text-center overflow-hidden">
+    <section className="min-h-screen flex flex-col items-center justify-center relative px-4 py-32 text-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src={heroImage?.imageUrl || "https://picsum.photos/seed/romantic/1920/1080"} 
+          src={heroImage?.imageUrl || "/photos/hero-bg.jpg"} 
           alt="Background" 
           fill 
           style={{ objectFit: 'cover' }}
@@ -72,11 +72,11 @@ export default function HeroSection({ recipientName }: HeroSectionProps) {
 
       {/* Content Container */}
       <div className="relative z-[2] flex flex-col items-center justify-center w-full max-w-4xl">
-        {/* Badge Stamped */}
+        {/* Badge Stamped - Ajustado posicionamento para não cortar */}
         <motion.div
           initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: -3 }}
-          className="mb-8 md:absolute md:-top-40 md:-left-20 bg-coral border-2 border-black p-2 md:p-4 box-shadow-hard z-10"
+          className="mb-12 md:absolute md:-top-32 md:-left-10 bg-coral border-2 border-black p-2 md:p-4 box-shadow-hard z-10"
         >
           <span className="font-meme text-lg md:text-3xl text-white uppercase tracking-tighter whitespace-nowrap px-4">
             FELIZ DIA DOS NAMORADOS ❤️
