@@ -6,8 +6,8 @@ import { motion } from 'framer-motion';
 const facts = [
   {
     num: "01",
-    fact: "sua risada — \"Ela muda o humor de qualquer ambiente\"",
-    sincere: "não tem como não sorrir junto",
+    fact: "sua parceria — \"literalmente me apoiar em TUDO que eu tento, penso e quero\"",
+    sincere: "minha companheira pra TUDO.",
     rotate: -2
   },
   {
