@@ -36,8 +36,8 @@ const facts = [
   },
   {
     num: "06",
-    fact: "você existir — \"Essa é a principal\"",
-    sincere: "fim de papo",
+    fact: "o fato de você me aguentar — \"Isso merece prêmio\"",
+    sincere: "sério mesmo",
     rotate: 1
   }
 ];
