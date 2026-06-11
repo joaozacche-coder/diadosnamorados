@@ -1,19 +1,30 @@
 
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import Image from 'next/image';
 
-const photos = Array.from({ length: 8 }).map((_, i) => ({
-  id: i + 1,
-  rotate: Math.random() * 8 - 4,
-  radius: i % 3 === 0 ? 'rounded-full' : i % 2 === 0 ? 'rounded-none' : 'rounded-3xl'
-}));
+type PhotoItem = {
+  id: number;
+  rotate: number;
+  radius: string;
+};
 
 export default function PhotoDump() {
   const [selected, setSelected] = useState<number | null>(null);
+  const [photos, setPhotos] = useState<PhotoItem[]>([]);
+
+  useEffect(() => {
+    // Gerar os dados apenas no cliente para evitar erro de hidratação com Math.random()
+    const generatedPhotos = Array.from({ length: 8 }).map((_, i) => ({
+      id: i + 1,
+      rotate: Math.random() * 8 - 4,
+      radius: i % 3 === 0 ? 'rounded-full' : i % 2 === 0 ? 'rounded-none' : 'rounded-3xl'
+    }));
+    setPhotos(generatedPhotos);
+  }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-6">

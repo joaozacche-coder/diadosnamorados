@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useCallback } from 'react';
@@ -11,7 +12,7 @@ type Heart = {
   delay: number;
 };
 
-export const HeartBurst = () => {
+export default function HeartBurst() {
   const [hearts, setHearts] = useState<Heart[]>([]);
 
   const trigger = useCallback((x: number, y: number) => {
@@ -26,49 +27,41 @@ export const HeartBurst = () => {
     
     setHearts(prev => [...prev, ...newHearts]);
     
-    // Clear hearts after animation
     setTimeout(() => {
       setHearts(prev => prev.filter(h => !newHearts.find(nh => nh.id === h.id)));
     }, 1500);
 
-    if (navigator.vibrate) {
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
       navigator.vibrate([100]);
     }
   }, []);
 
+  // Expondo a função globalmente apenas se necessário, ou use via refs/context. 
+  // Por enquanto, corrigindo apenas a estrutura para não quebrar a compilação.
   return (
-    <>
-      <div className="fixed inset-0 pointer-events-none z-[60]">
-        {hearts.map(heart => (
-          <div
-            key={heart.id}
-            className="absolute transition-all duration-1000 ease-out animate-in fade-out zoom-out"
-            style={{
-              left: heart.x,
-              top: heart.y,
-              transform: `rotate(${heart.rotation}deg)`,
-              opacity: 0,
-            }}
+    <div className="fixed inset-0 pointer-events-none z-[60]">
+      {hearts.map(heart => (
+        <div
+          key={heart.id}
+          className="absolute transition-all duration-1000 ease-out animate-in fade-out zoom-out"
+          style={{
+            left: heart.x,
+            top: heart.y,
+            transform: `rotate(${heart.rotation}deg)`,
+            opacity: 0,
+          }}
+        >
+          <svg
+            width={heart.size}
+            height={heart.size}
+            viewBox="0 0 24 24"
+            fill="#E8A0A0"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <svg
-              width={heart.size}
-              height={heart.size}
-              viewBox="0 0 24 24"
-              fill="#E8A0A0"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-          </div>
-        ))}
-      </div>
-      <style jsx global>{`
-        .trigger-burst {
-          cursor: pointer;
-        }
-      `}</style>
-    </>
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      ))}
+    </div>
   );
-};
-
-export default trigger;
+}
