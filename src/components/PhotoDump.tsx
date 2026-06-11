@@ -57,15 +57,11 @@ export default function PhotoDump() {
               src={`/photos/dump/photo-${item.id}.jpg`}
               alt={`Momento ${item.id}`}
               fill
-              className="object-cover"
+              className="object-cover z-10"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
             />
-            <div className="text-center p-4 z-0">
-              <span className="font-meme text-4xl text-black/20">#{item.id}</span>
-              <div className="text-[10px] font-body text-black/10">ADICIONE EM: /photos/dump/photo-{item.id}.jpg</div>
-            </div>
           </motion.div>
         ))}
       </div>
@@ -97,13 +93,9 @@ export default function PhotoDump() {
                 src={`/photos/dump/photo-${selected}.jpg`}
                 alt={`Momento selecionado ${selected}`}
                 fill
-                className="object-cover"
+                className="object-cover z-10"
                 priority
               />
-              <div className="text-center relative z-0">
-                <span className="font-meme text-9xl text-black/10">#{selected}</span>
-                <p className="font-headline font-bold text-white/40 mt-4 uppercase">momentos memoráveis</p>
-              </div>
             </motion.div>
           </motion.div>
         )}
