@@ -14,7 +14,7 @@ import ReactionBar from '@/components/ReactionBar';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
-  const [name] = useState('Mariana'); // USER: Troque pelo nome dela
+  const [name] = useState('Jessica'); // USER: Troque pelo nome dela
   const [sender] = useState('Seu Amor'); // USER: Troque pelo seu nome
 
   const { scrollYProgress } = useScroll();
