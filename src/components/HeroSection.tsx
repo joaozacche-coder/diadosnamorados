@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react';
@@ -112,7 +113,7 @@ export default function HeroSection({ recipientName }: HeroSectionProps) {
           transition={{ delay: 1.2 }}
           className="font-body text-white/75 text-lg md:text-xl max-w-sm mb-12"
         >
-          sim, eu fiz um site. você merecia.
+          sim, eu fiz um site. você merece!
         </motion.p>
 
         <motion.div
