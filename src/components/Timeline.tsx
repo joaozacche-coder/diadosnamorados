@@ -27,8 +27,8 @@ const moments = [
   },
   {
     date: "ABR 2024",
-    title: "O PRIMEIRO 'EU TE AMO'",
-    desc: "o momento em que as palavras finalmente transbordaram e tudo fez sentido.",
+    title: "Meu aniversario no beto carrero/balneario",
+    desc: "e voce sempre fazendo de tudo pra me ver feliz",
     rotate: 2
   },
   {
