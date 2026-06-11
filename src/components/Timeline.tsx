@@ -8,9 +8,9 @@ import Image from 'next/image';
 
 const moments = [
   {
-    date: "OUT 2023",
-    title: "O COMEÇO",
-    desc: "como tudo começou e como eu mal sabia o que me esperava.",
+    date: "04/09/2022",
+    title: "NOSSA PRIMEIRA FOTO",
+    desc: "Dia que nos assumimos e de fato \"acabou a gracinha\" kkk",
     rotate: -2
   },
   {
