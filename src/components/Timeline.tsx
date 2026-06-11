@@ -49,12 +49,14 @@ export default function Timeline() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   const checkScroll = () => {
     if (scrollRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
       setShowLeftArrow(scrollLeft > 20);
       setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 20);
+      if (scrollLeft > 50) setHasScrolled(true);
     }
   };
 
@@ -74,6 +76,7 @@ export default function Timeline() {
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth'
       });
+      setHasScrolled(true);
     }
   };
 
@@ -89,6 +92,7 @@ export default function Timeline() {
       </div>
 
       <div className="relative group">
+        {/* Navigation Arrows */}
         <AnimatePresence>
           {showLeftArrow && (
             <motion.button
@@ -96,7 +100,7 @@ export default function Timeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
               onClick={() => scroll('left')}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard hidden md:flex"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
             >
               <ChevronLeft size={24} />
             </motion.button>
@@ -110,10 +114,30 @@ export default function Timeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 10 }}
               onClick={() => scroll('right')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard hidden md:flex"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-black text-white flex items-center justify-center border-none cursor-pointer box-shadow-hard transition-transform hover:scale-110 active:scale-95 hidden md:flex"
             >
               <ChevronRight size={24} />
             </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* Scroll Hint */}
+        <AnimatePresence>
+          {!hasScrolled && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute right-12 top-1/2 -translate-y-1/2 z-20 pointer-events-none hidden md:block"
+            >
+              <motion.div
+                animate={{ x: [0, 10, 0] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+                className="text-coral text-6xl font-bold"
+              >
+                →
+              </motion.div>
+            </motion.div>
           )}
         </AnimatePresence>
 
