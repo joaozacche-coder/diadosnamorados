@@ -20,9 +20,9 @@ const moments = [
     rotate: 3
   },
   {
-    date: "FEV 2024",
-    title: "AQUELE DIA",
-    desc: "a viagem, o pôr do sol e a certeza de que era você.",
+    date: "DEZ 2024",
+    title: "Ano novo golden Lake",
+    desc: "Todos as viradas são incriveis com voce!",
     rotate: -1
   },
   {
