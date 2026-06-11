@@ -3,7 +3,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 const moments = [
@@ -164,7 +164,6 @@ export default function Timeline() {
                     e.currentTarget.style.display = 'none';
                   }}
                 />
-                <Camera className="w-12 h-12 text-coral/40 absolute z-0" />
               </div>
 
               <div className="space-y-2">
