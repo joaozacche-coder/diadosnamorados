@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react';
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import confetti from 'canvas-confetti';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface HeroSectionProps {
   recipientName: string;
@@ -14,6 +16,7 @@ interface HeroSectionProps {
 export default function HeroSection({ recipientName }: HeroSectionProps) {
   const { toast } = useToast();
   const [clicks, setClicks] = useState(0);
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-bg');
 
   const handleNameClick = () => {
     const nextClicks = clicks + 1;
@@ -56,12 +59,12 @@ export default function HeroSection({ recipientName }: HeroSectionProps) {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src="https://picsum.photos/seed/romantic/1920/1080" 
+          src={heroImage?.imageUrl || "https://picsum.photos/seed/romantic/1920/1080"} 
           alt="Background" 
           fill 
           style={{ objectFit: 'cover' }}
           priority
-          data-ai-hint="romantic landscape"
+          data-ai-hint={heroImage?.imageHint || "romantic landscape"}
         />
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-black/50 z-[1]" />

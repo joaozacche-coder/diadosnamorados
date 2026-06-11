@@ -5,26 +5,33 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type PhotoItem = {
-  id: number;
+  id: string;
   rotate: number;
   radius: string;
+  imageUrl: string;
+  imageHint: string;
 };
 
 export default function PhotoDump() {
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [photos, setPhotos] = useState<PhotoItem[]>([]);
 
   useEffect(() => {
-    // Gerar os dados apenas no cliente para evitar erro de hidratação com Math.random()
-    const generatedPhotos = Array.from({ length: 8 }).map((_, i) => ({
-      id: i + 1,
+    // Pegar fotos do dump mapeadas no placeholder-images.json
+    const dumpPhotos = PlaceHolderImages.filter(img => img.id.startsWith('dump-')).map((img, i) => ({
+      id: img.id,
       rotate: Math.random() * 8 - 4,
-      radius: i % 3 === 0 ? 'rounded-full' : i % 2 === 0 ? 'rounded-none' : 'rounded-3xl'
+      radius: i % 3 === 0 ? 'rounded-full' : i % 2 === 0 ? 'rounded-none' : 'rounded-3xl',
+      imageUrl: img.imageUrl,
+      imageHint: img.imageHint
     }));
-    setPhotos(generatedPhotos);
+    setPhotos(dumpPhotos);
   }, []);
+
+  const selectedPhoto = photos.find(p => p.id === selected);
 
   return (
     <div className="max-w-7xl mx-auto px-6">
@@ -54,20 +61,18 @@ export default function PhotoDump() {
             className={`aspect-square bg-muted border-2 border-black flex items-center justify-center cursor-pointer overflow-hidden relative ${item.radius} box-shadow-hard`}
           >
             <Image 
-              src={`/photos/dump/photo-${item.id}.jpg`}
-              alt={`Momento ${item.id}`}
+              src={item.imageUrl}
+              alt={item.id}
               fill
               className="object-cover z-10"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
+              data-ai-hint={item.imageHint}
             />
           </motion.div>
         ))}
       </div>
 
       <AnimatePresence>
-        {selected !== null && (
+        {selected !== null && selectedPhoto && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -90,11 +95,12 @@ export default function PhotoDump() {
               className="max-w-4xl w-full aspect-square bg-muted border-8 border-white box-shadow-hard flex items-center justify-center relative overflow-hidden"
             >
               <Image 
-                src={`/photos/dump/photo-${selected}.jpg`}
+                src={selectedPhoto.imageUrl}
                 alt={`Momento selecionado ${selected}`}
                 fill
                 className="object-cover z-10"
                 priority
+                data-ai-hint={selectedPhoto.imageHint}
               />
             </motion.div>
           </motion.div>

@@ -1,46 +1,54 @@
+
 "use client"
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const moments = [
   {
     date: "04/09/2022",
     title: "NOSSA PRIMEIRA FOTO",
     desc: "Dia que nos assumimos e de fato \"acabou a gracinha\" kkk",
-    rotate: -2
+    rotate: -2,
+    imgId: "timeline-1"
   },
   {
     date: "",
     title: "ano novo em Porto real",
     desc: "Foi nosso segundo ano novo juntos mas não achei foto do primeiro kkk",
-    rotate: 3
+    rotate: 3,
+    imgId: "timeline-2"
   },
   {
     date: "",
     title: "Ano novo golden Lake",
     desc: "Todos as viradas são incriveis com voce!",
-    rotate: -1
+    rotate: -1,
+    imgId: "timeline-3"
   },
   {
     date: "",
     title: "Meu aniversario no beto carrero/balneario",
     desc: "e voce sempre fazendo de tudo pra me ver feliz",
-    rotate: 2
+    rotate: 2,
+    imgId: "timeline-4"
   },
   {
     date: "",
     title: "Nossa viagem pro aventureiro",
     desc: "arrisco dizer que uma das melhores viagens que fizemos, uma paz surreal",
-    rotate: -3
+    rotate: -3,
+    imgId: "timeline-5"
   },
   {
     date: "",
     title: "Casal empreendedor",
     desc: "Depois vão dizer que foi sorte kkk te amo amor, vamos crescer muito ainda",
-    rotate: 1
+    rotate: 1,
+    imgId: "timeline-6"
   }
 ];
 
@@ -91,7 +99,6 @@ export default function Timeline() {
       </div>
 
       <div className="relative group">
-        {/* Navigation Arrows */}
         <AnimatePresence>
           {showLeftArrow && (
             <motion.button
@@ -120,7 +127,6 @@ export default function Timeline() {
           )}
         </AnimatePresence>
 
-        {/* Scroll Hint Mobile */}
         <AnimatePresence>
           {!hasScrolled && (
             <motion.div
@@ -144,38 +150,41 @@ export default function Timeline() {
           ref={scrollRef}
           className="flex gap-6 md:gap-8 overflow-x-auto pb-12 pt-4 scrollbar-hide px-1"
         >
-          {moments.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.9, rotate: item.rotate }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              whileHover={{ rotate: 0, scale: 1.05 }}
-              className="flex-shrink-0 w-[280px] md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
-            >
-              <div className="aspect-square bg-coral/10 border-2 border-black/10 flex items-center justify-center mb-4 overflow-hidden relative group">
-                <Image 
-                  src={`https://picsum.photos/seed/moment${idx + 1}/600/600`}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform group-hover:scale-110"
-                  data-ai-hint="couple moment"
-                />
-              </div>
+          {moments.map((item, idx) => {
+            const imgData = PlaceHolderImages.find(p => p.id === item.imgId);
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9, rotate: item.rotate }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ rotate: 0, scale: 1.05 }}
+                className="flex-shrink-0 w-[280px] md:w-[320px] bg-white border-2 border-black p-4 box-shadow-hard"
+              >
+                <div className="aspect-square bg-coral/10 border-2 border-black/10 flex items-center justify-center mb-4 overflow-hidden relative group">
+                  <Image 
+                    src={imgData?.imageUrl || "https://picsum.photos/600/600"}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform group-hover:scale-110"
+                    data-ai-hint={imgData?.imageHint || "couple moment"}
+                  />
+                </div>
 
-              <div className="space-y-2">
-                {item.date && (
-                  <span className="font-meme text-coral text-base md:text-lg">{item.date}</span>
-                )}
-                <h3 className="font-headline font-bold text-lg md:text-xl uppercase leading-tight">
-                  {item.title}
-                </h3>
-                <p className="font-body text-xs md:text-sm text-foreground/70">
-                  {item.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+                <div className="space-y-2">
+                  {item.date && (
+                    <span className="font-meme text-coral text-base md:text-lg">{item.date}</span>
+                  )}
+                  <h3 className="font-headline font-bold text-lg md:text-xl uppercase leading-tight">
+                    {item.title}
+                  </h3>
+                  <p className="font-body text-xs md:text-sm text-foreground/70">
+                    {item.desc}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
 
           <div className="flex-shrink-0 flex items-center justify-center pl-8 pr-12">
             <motion.div

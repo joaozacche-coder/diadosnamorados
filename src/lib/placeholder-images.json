@@ -1,40 +1,94 @@
 {
   "placeholderImages": [
     {
-      "id": "foto-1",
-      "description": "Momentos especiais no parque",
-      "imageUrl": "/photos/gallery/gallery-1.jpg",
-      "imageHint": "couple park"
+      "id": "hero-bg",
+      "description": "Fundo romântico",
+      "imageUrl": "https://picsum.photos/seed/romantic/1920/1080",
+      "imageHint": "romantic landscape"
     },
     {
-      "id": "foto-2",
-      "description": "Nosso primeiro jantar",
-      "imageUrl": "/photos/gallery/gallery-2.jpg",
-      "imageHint": "romantic dinner"
+      "id": "timeline-1",
+      "description": "Nossa primeira foto",
+      "imageUrl": "https://picsum.photos/seed/moment1/600/600",
+      "imageHint": "couple photo"
     },
     {
-      "id": "foto-3",
-      "description": "A viagem inesquecível",
-      "imageUrl": "/photos/gallery/gallery-3.jpg",
-      "imageHint": "couple beach"
+      "id": "timeline-2",
+      "description": "Ano novo Porto Real",
+      "imageUrl": "https://picsum.photos/seed/moment2/600/600",
+      "imageHint": "new year"
     },
     {
-      "id": "foto-4",
-      "description": "Risadas compartilhadas",
-      "imageUrl": "/photos/gallery/gallery-4.jpg",
-      "imageHint": "laughing couple"
+      "id": "timeline-3",
+      "description": "Golden Lake",
+      "imageUrl": "https://picsum.photos/seed/moment3/600/600",
+      "imageHint": "lake celebration"
     },
     {
-      "id": "foto-5",
-      "description": "Pôr do sol juntos",
-      "imageUrl": "/photos/gallery/gallery-5.jpg",
-      "imageHint": "sunset couple"
+      "id": "timeline-4",
+      "description": "Beto Carrero",
+      "imageUrl": "https://picsum.photos/seed/moment4/600/600",
+      "imageHint": "amusement park"
     },
     {
-      "id": "foto-6",
-      "description": "Amor em cada detalhe",
-      "imageUrl": "/photos/gallery/gallery-6.jpg",
-      "imageHint": "hands couple"
+      "id": "timeline-5",
+      "description": "Aventureiro",
+      "imageUrl": "https://picsum.photos/seed/moment5/600/600",
+      "imageHint": "beach island"
+    },
+    {
+      "id": "timeline-6",
+      "description": "Casal Empreendedor",
+      "imageUrl": "https://picsum.photos/seed/moment6/600/600",
+      "imageHint": "business couple"
+    },
+    {
+      "id": "dump-1",
+      "description": "Momento 1",
+      "imageUrl": "https://picsum.photos/seed/dump1/800/800",
+      "imageHint": "couple candid"
+    },
+    {
+      "id": "dump-2",
+      "description": "Momento 2",
+      "imageUrl": "https://picsum.photos/seed/dump2/800/800",
+      "imageHint": "funny face"
+    },
+    {
+      "id": "dump-3",
+      "description": "Momento 3",
+      "imageUrl": "https://picsum.photos/seed/dump3/800/800",
+      "imageHint": "sunset kiss"
+    },
+    {
+      "id": "dump-4",
+      "description": "Momento 4",
+      "imageUrl": "https://picsum.photos/seed/dump4/800/800",
+      "imageHint": "holding hands"
+    },
+    {
+      "id": "dump-5",
+      "description": "Momento 5",
+      "imageUrl": "https://picsum.photos/seed/dump5/800/800",
+      "imageHint": "coffee date"
+    },
+    {
+      "id": "dump-6",
+      "description": "Momento 6",
+      "imageUrl": "https://picsum.photos/seed/dump6/800/800",
+      "imageHint": "traveling together"
+    },
+    {
+      "id": "dump-7",
+      "description": "Momento 7",
+      "imageUrl": "https://picsum.photos/seed/dump7/800/800",
+      "imageHint": "warm hug"
+    },
+    {
+      "id": "dump-8",
+      "description": "Momento 8",
+      "imageUrl": "https://picsum.photos/seed/dump8/800/800",
+      "imageHint": "smiling couple"
     }
   ]
 }
