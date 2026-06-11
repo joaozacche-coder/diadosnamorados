@@ -15,8 +15,8 @@ const moments = [
   },
   {
     date: "DEZ 2023",
-    title: "PRIMEIRA VEZ QUE...",
-    desc: "aquele momento que a gente riu tanto que a barriga doeu.",
+    title: "ano novo em Porto real",
+    desc: "Foi nosso segundo ano novo juntos mas não achei foto do primeiro kkk",
     rotate: 3
   },
   {
