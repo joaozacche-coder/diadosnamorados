@@ -18,8 +18,8 @@ const facts = [
   },
   {
     num: "03",
-    fact: "sua teimosia — \"Sim, essa também. Você vai até o fim nas coisas\"",
-    sincere: "herdei o respeito por isso",
+    fact: "seu sorriso lindo",
+    sincere: "eu amo ser engraçadinho e te fazer rir, porque em cada sorriso seu me apaixono mais",
     rotate: -1
   },
   {
