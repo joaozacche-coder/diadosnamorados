@@ -6,14 +6,14 @@ import { motion } from 'framer-motion';
 const facts = [
   {
     num: "01",
-    fact: "sua parceria — \"literalmente me apoiar em TUDO que eu tento, penso e quero\"",
+    fact: "sua parceria — \"literalmente me apoiar em TUDO que eu tento, penso, quero\"",
     sincere: "minha companheira pra TUDO.",
     rotate: -2
   },
   {
     num: "02",
-    fact: "do jeito que você me olha — \"Como se eu fosse a coisa mais importante na sala\"",
-    sincere: "e eu acredito",
+    fact: "o seu cuidado — \"sempre pensando em mim para tudo\"",
+    sincere: "fazendo de tudo para me ver feliz",
     rotate: 1.5
   },
   {
